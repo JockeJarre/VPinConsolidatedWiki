@@ -61,8 +61,8 @@ def main():
                 "toc.follow",
             ],
             "palette": [
-                {"scheme": "default", "primary": "indigo"},
-                {"scheme": "slate", "primary": "indigo", "toggle": {"icon": "material/weather-night", "name": "Dark mode"}},
+                {"scheme": "default", "primary": "indigo", "toggle": {"icon": "material/weather-night", "name": "Switch to dark mode"}},
+                {"scheme": "slate", "primary": "indigo", "toggle": {"icon": "material/weather-sunny", "name": "Switch to light mode"}},
             ],
         },
         "plugins": [{"search": {}}],
