@@ -159,6 +159,7 @@ Do this:
 3. Append one 'ingest' entry (and 'update' entries if significant) to wiki/log.md per the log format.
 4. Append-only rule: never edit past log.md entries.
 5. Verify every link you added: spaces encoded as %20 in targets, never in labels; citations point to upstream URLs, never local raw/ paths.
+5a. No-op policy: append log.md entries ONLY when you actually changed wiki pages this run. If a change-detection pass finds nothing actionable (HEAD moved but no docs/content delta, crawl-timestamp noise, no directives), write NO log.md entry and make NO file changes at all — a no-op run must leave the tree pristine (the pipeline discards log-only diffs).
 6. New-source discovery: if you encounter authoritative documentation sources (project docs, guides, tools) that are NOT in raw/ (registered list: raw/FETCH.md), append proposals to SOURCE-PROPOSALS.md at the repo root — never modify existing lines there. Strict one-line format per proposal:
    - [NEW-SOURCE] <Project Name> | <upstream docs URL> | raw/<ProposedCollection>/ | <one-line reason>
    Dedup before proposing: skip names already present in SOURCE-PROPOSALS.md, and skip slugs already used by proposal PRs — check with: gh pr list --repo JockeJarre/VPinConsolidatedWiki --state all --limit 200 --json headRefName (proposal branches are named source/<slug>; slug = project name lowercased, non-alphanumerics collapsed to single hyphens, leading/trailing hyphens removed). Do NOT fetch, register, or ingest proposed sources yourself — humans decide. When a resource is merely a lookup aid (index/database site) it may already be listed in wiki/references.md — link there, do not propose.
@@ -187,7 +188,8 @@ if [ "${SKIP_PI:-0}" != "1" ]; then
     git update-ref "refs/remotes/origin/$BASE" "$(git rev-parse origin/$BASE)"
 
         git add wiki/
-    if ! git diff --cached --quiet -- wiki/; then
+    if ! git diff --cached --quiet -- wiki/ \
+       && git diff --cached --name-only -- wiki/ | grep -qv '^wiki/log\.md$'; then
         # Direct-to-main flow: commit on $BASE and push (JockeJarreAI is a
         # collaborator; no PR gate for automated ingest).
         git commit -m "Nightly ingest $(date +%F): wiki updates from refreshed raw sources" >/dev/null
@@ -212,7 +214,12 @@ if [ "${SKIP_PI:-0}" != "1" ]; then
         git switch "$BASE" >/dev/null 2>&1 || true
         git reset --hard "origin/$BASE" >/dev/null
     else
-        echo "No wiki/ changes; nothing to push."
+        if ! git diff --cached --quiet -- wiki/; then
+            echo "Only wiki/log.md changed (no-op record); discarding per no-commit policy."
+            git restore --staged --worktree -- wiki/log.md
+        else
+            echo "No wiki/ changes; nothing to push."
+        fi
     fi
 fi
 # --- 4b. source proposals: ONE branch + PR per proposal (each mergeable /
