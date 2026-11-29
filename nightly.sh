@@ -5,10 +5,9 @@
 #   1. update-raw.sh --pup   refresh all raw/ source snapshots
 #   2. change detection      compare git HEADs + file checksums vs last run
 #   3. pi --print            headless LLM re-ingest of changed sources into wiki/
-#   4. git commit + push     push wiki/ changes to origin
-#   4b. source proposals     new-source candidates found by the scan go to a
-#      separate rolling SourceProposals branch + PR (no auto-merge; human
-#      registers sources via update-raw scripts + raw/FETCH.md)
+#   4. git commit + push     push wiki/ changes directly to main (no PR)
+#   4b. source proposals     new-source candidates (link additions) go to a
+#      branch + PR each (no auto-merge; human approves via PR directives)
 #
 # Run once per night from cron (pi has no scheduler; cron/systemd-timer is the
 # durable runner):
@@ -19,8 +18,8 @@
 #   SKIP_PI=1        fetch + manifest only, no ingest, no push (dry run)
 #   PI_MODEL=x       pass --model x to pi
 #   PI_TIMEOUT=s     seconds allowed for the ingest step (default 10800 = 3h)
-#   PR_AUTO_MERGE_DAYS=n  auto squash-merge the NightlyUpdates PR after n days
-#                         unmerged (default 7; 0 disables, PR grows until merged)
+#   (Nightly ingest is pushed straight to main; only source-proposal PRs
+#    await human approval — PR_AUTO_MERGE_DAYS is retired.)
 #
 set -uo pipefail
 cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -180,132 +179,42 @@ fi
 # PRs are created directly on the wiki repo by the JockeJarreAI collaborator.
 UPSTREAM_REPO="JockeJarre/VPinConsolidatedWiki"
 
-# --- 4. single NightlyUpdates branch + commit + push + PR (create if none) ---
+# --- 4. nightly ingest: commit wiki/ directly onto main and push (no PR) ---
 if [ "${SKIP_PI:-0}" != "1" ]; then
     BASE="$(git rev-parse --abbrev-ref origin/HEAD)"   # e.g. origin/main
     BASE="${BASE#origin/}"                              # -> main
     git fetch origin
     git update-ref "refs/remotes/origin/$BASE" "$(git rev-parse origin/$BASE)"
 
-    BRANCH="NightlyUpdates"
-
-    git add wiki/
+        git add wiki/
     if ! git diff --cached --quiet -- wiki/; then
-        TMP="nightly-tmp-$(date +%s)"
-        git switch -c "$TMP" >/dev/null
+        # Direct-to-main flow: commit on $BASE and push (JockeJarreAI is a
+        # collaborator; no PR gate for automated ingest).
         git commit -m "Nightly ingest $(date +%F): wiki updates from refreshed raw sources" >/dev/null
         COMMIT_STAT="$(git show --shortstat --format= HEAD | tail -1 | sed 's/^ *//')"
-        BRANCH_USED="$BRANCH"
+        BRANCH_USED="$BASE (direct)"
         echo "Committed wiki/ changes ($(echo "$COMMIT_STAT" | awk '{print $1, $2}'))."
-
-        if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
-            git fetch origin "$BRANCH" --quiet 2>/dev/null || true
-            git update-ref "refs/remotes/origin/$BRANCH" "$(git rev-parse "origin/$BRANCH")"
-            TIP="$(git rev-parse "origin/$BRANCH")"
-            KEEP_TMP=0
-            if git merge-base --is-ancestor "$TIP" "origin/$BASE" 2>/dev/null; then
-                # Branch fully merged (squash-merge rewrites history on main):
-                # restart the rolling branch from base with today's commit only.
-                echo "Branch fully merged; restarting $BRANCH from $BASE with today's commit."
-                git branch -f "$BRANCH" "$TIP"
-                git switch "$BRANCH" >/dev/null
-                git reset --hard "origin/$BASE" >/dev/null
-                if ! git cherry-pick "$TMP" >/dev/null 2>&1; then
-                    git cherry-pick --abort 2>/dev/null || true
-                    git cherry-pick --skip 2>/dev/null || true
-                fi
-                git push --force-with-lease origin "$BRANCH"
-                PUSH_RC=$?
-            else
-                # Unmerged commits on branch: rebase them onto base (git drops
-                # squash-applied patches automatically), then stack today's.
-                git branch -f "$BRANCH" "$TIP"
-                if git rebase "origin/$BASE" "$BRANCH" >/dev/null 2>&1; then
-                    git switch "$BRANCH" >/dev/null
-                    if git cherry-pick "$TMP" >/dev/null 2>&1; then
-                        git push --force-with-lease origin "$BRANCH"
-                        PUSH_RC=$?
-                    else
-                        git cherry-pick --abort 2>/dev/null
-                        git switch "$BASE" >/dev/null
-                        KEEP_TMP=1
-                        echo "Cherry-pick of today's commit conflicted; kept on $TMP, not pushed."
-                        PUSH_RC=1
-                    fi
-                else
-                    git rebase --abort 2>/dev/null
-                    git switch "$BASE" >/dev/null
-                    KEEP_TMP=1
-                    echo "Rebase of unmerged $BRANCH commits conflicted; today's commit kept on $TMP."
-                    PUSH_RC=1
-                fi
-            fi
-            if [ "$KEEP_TMP" -eq 0 ]; then
-                git branch -D "$TMP" >/dev/null 2>&1
-            fi
-        else
-            # First night: the new branch is the single updates branch
-            git branch -m "$TMP" "$BRANCH"
-            git push -u origin "$BRANCH"
+        if git pull --rebase origin "$BASE" >/dev/null 2>&1; then
+            git push origin "$BASE"
             PUSH_RC=$?
+        else
+            git rebase --abort 2>/dev/null
+            PUSH_RC=1
         fi
-        BRANCH_USED="$BRANCH"
-
-        if [ "$PUSH_RC" -eq 0 ]; then
-            # Growth guard: if the open PR has sat unmerged past the grace
-            # window, merge it (squash + delete branch); next run starts fresh.
-            GRACE="${PR_AUTO_MERGE_DAYS:-7}"
-            PR_INFO="$(gh pr list --repo "$UPSTREAM_REPO" --head "$BRANCH" --state open --json number,createdAt \
-                -q 'if .[0] == null then "" else "\(.number) \(.createdAt)" end' 2>/dev/null || true)"
-            if [ -n "$PR_INFO" ] && [ "$GRACE" -gt 0 ]; then
-                PR_NUM="${PR_INFO%% *}"; PR_CREATED="${PR_INFO#* }"
-                PR_EPOCH="$(date -d "$PR_CREATED" +%s 2>/dev/null || echo 0)"
-                PR_AGE=$(( ( $(date +%s) - PR_EPOCH ) / 86400 ))
-                if [ "$PR_EPOCH" -gt 0 ] && [ "$PR_AGE" -ge "$GRACE" ]; then
-                    echo "PR #$PR_NUM unmerged for ${PR_AGE}d (grace ${GRACE}d); auto-merging."
-                    gh pr merge "$PR_NUM" --repo "$UPSTREAM_REPO" --squash --delete-branch
-                    PR_RC=$?
-                    PR_INFO=""
-                fi
-            fi
-
-            # Build PR description: aggregate diff vs base + latest commit summary
-            BODY_FILE="$(mktemp)"
-            {
-                echo "Automated nightly wiki updates (rolling branch of pi re-ingests)."
-                echo "Auto-merges after ${GRACE}d unmerged."
-                echo
-                echo "## Total vs $BASE"
-                git diff --shortstat "origin/$BASE...$BRANCH" | sed 's/^ */- /'
-                git diff --name-only "origin/$BASE...$BRANCH" | head -40 | sed 's/^/- /'
-                echo
-                echo "## Latest run $(date +%F)"
-                git log -1 --format='- %s' "$BRANCH"
-                git show --shortstat --format= "$BRANCH" | tail -1 | sed 's/^ */- /'
-                git show --name-status --format= "$BRANCH" | head -25 | sed 's/^/- /'
-            } > "$BODY_FILE"
-
-            OPEN_PR="$(gh pr list --repo "$UPSTREAM_REPO" --head "$BRANCH" --state open --json number -q '.[0].number' 2>/dev/null || true)"
-            if [ -n "$OPEN_PR" ] && [ "$OPEN_PR" != "null" ]; then
-                gh pr edit "$OPEN_PR" --repo "$UPSTREAM_REPO" --body-file "$BODY_FILE"
-                PR_RC=$?
-                echo "Open PR #$OPEN_PR for $BRANCH updated (body refreshed, exit=$PR_RC)."
-            else
-                gh pr create --repo "$UPSTREAM_REPO" --base "$BASE" --head "$BRANCH" \
-                    --title "Nightly wiki updates" --body-file "$BODY_FILE"
-                PR_RC=$?
-                echo "PR created (exit=$PR_RC)"
-            fi
-            rm -f "$BODY_FILE"
+        if [ "$PUSH_RC" -ne 0 ]; then
+            # Rebase/push conflict: rescue today's commit on a branch so the
+            # working tree can return to pristine origin state.
+            RESCUE="nightly-stuck-$(date +%s)"
+            git branch "$RESCUE" >/dev/null 2>&1
+            echo "Push of nightly ingest failed (remote diverged?). Commit rescued on $RESCUE; not pushed."
         fi
-        # Return main to pristine upstream state for the next run
+        # Return working tree to pristine upstream state (proposals step reuses it)
         git switch "$BASE" >/dev/null 2>&1 || true
         git reset --hard "origin/$BASE" >/dev/null
     else
-        echo "No wiki/ changes; branch/PR untouched."
+        echo "No wiki/ changes; nothing to push."
     fi
 fi
-
 # --- 4b. source proposals: ONE branch + PR per proposal (each mergeable /
 #      closable independently; no auto-merge). Accepted proposals land in the
 #      registry SOURCE-PROPOSALS.md on main. ------------------------------------
