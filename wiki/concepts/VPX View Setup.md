@@ -12,16 +12,17 @@
 
 ## Perspective Camera (Desktop)
 
-Traditional video game camera. Default for desktop computers. Configured via "Legacy" or "Camera" view layout mode.
+Traditional video game camera. Default for desktop computers. Configured via the **View mode** setting ('Legacy' or 'Camera'; 'Legacy' is the old definition, kept for backwards compatibility).
 
-**Parameters:**
+**Parameters** ([raw/VPX/repo/docs/View Setup.md](https://github.com/vpinball/vpinball/blob/master/docs/View%20Setup.md)):
 | Parameter | Description |
 |-----------|-------------|
-| Player X/Y/Z | View position from playfield bottom center |
+| Camera X/Y/Z | View position from playfield bottom center |
 | Look At | % of playfield height (0% = lockbar, 100% = back) |
-| Field of View | Camera FOV angle |
-| Horizontal/Vertical Offset | Shift the view |
-| Horizontal/Vertical Stretch | Scale the view |
+| Field Of View | Vertical field of view, 25-90 degrees |
+| Horizontal/Vertical Offset | Lens shift of the projection |
+| Table X/Y/Z Scale | Stretch the scene, 50-150% ('Lock XYZ Scale' keeps them equal) |
+| Viewport Rotation | Rotate the rendered view (degrees) |
 
 ### Avoiding Distortion
 To prevent "egg-shaped" ball distortion:
@@ -33,19 +34,20 @@ To prevent "egg-shaped" ball distortion:
 
 Designed for [pincab setups](Pincab%20Setup.md) where a TV screen sits inside the cabinet. Simulates the player positioned at the side of a real screen. Supports headtracking and [VPX Stereo 3D](VPX%20Stereo%203D.md).
 
-**Video Settings (global):**
+**Global settings** — in the in-game UI (`F12` > **Cabinet Settings**), since they do not change between tables ([raw/VPX/repo/docs/View Setup.md](https://github.com/vpinball/vpinball/blob/master/docs/View%20Setup.md)):
 | Parameter | Description |
 |-----------|-------------|
-| Screen Width/Height | Physical screen dimensions in centimeters |
-| Screen Inclination | Angle of the playfield screen |
-| Player X/Y/Z | Physical player position relative to screen |
+| Screen Width/Height | Physical screen dimensions in centimeters (width = longest edge) |
+| Screen Inclination | Angle between horizontal and the screen (degrees) |
+| Player X/Y/Z | Physical player position relative to screen (also shown in the 'Point Of View' page in Window mode) |
+| Cabinet Autofit Mode (`Player.CabinetAutofitMode`) | 'Manual', 'Fit Table' (auto fit without stretch) or 'Fit Screen' (auto fit with table stretch); with automatic fitting, 'Cabinet Autofit Pos' sets the relative lower-flipper position (0% = bottom of screen) |
 
-**Per-Table Settings:**
+**Per-Table Settings** (in 'Manual' mode, `F12` > **Point Of View**):
 | Parameter | Description |
 |-----------|-------------|
-| Table X/YZ Scale | 100% = real-world size |
+| Table X/Y Scale | 100% = real-world table size (Y and Z scaling are kept equal) |
 | Horizontal/Vertical Offset | Fine-tune positioning |
-| Window Top/Bottom Z Offset | Vertical alignment at screen edges |
+| Window Top/Bottom Z Offset | Vertical alignment of the screen relative to playfield/glass |
 
 ## POV Camera Setup (In-Game)
 
@@ -65,7 +67,7 @@ Adjustable via POV settings. Tonemapper options:
 
 ## Command Line
 
-- `VPinballX.exe -PovEdit [file]` — Load in camera mode, export POV on exit
+- `VPinballX.exe -PovEdit [file]` — Live-editing mode, export the new POV on exit
 - `VPinballX.exe -Pov [file]` — Export POV and close
 - `VPinballX.exe -Primary` — Force render on primary monitor
 
@@ -75,6 +77,7 @@ Adjustable via POV settings. Tonemapper options:
 - [Pincab Setup](Pincab%20Setup.md) — Physical cabinet display configuration
 - [Screen Configuration](Screen%20Configuration.md) — B2S window positioning (separate system)
 - [VPX Stereo 3D](VPX%20Stereo%203D.md) — 3D rendering modes
+- [VPX VR Setup](VPX%20VR%20Setup.md) — Headset view model
 - [VPX Latency](VPX%20Latency.md) — Rendering latency considerations
 
 

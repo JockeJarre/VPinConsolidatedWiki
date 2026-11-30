@@ -56,7 +56,8 @@ Table Name (Manufacturer Year)/
 ├── Table Name.nix                 <= Nixie plugin layout file (see VPX Nixie Plugin; historically .scv)
 ├── Table Name.info                <= frontend metadata, not read by VPX
 ├── altsound/                      <= AltSound plugin audio
-├── cache/                         <= VPX rendering cache
+├── autosave/                      <= Windows editor autosaves of the table
+├── cache/                         <= VPX cache, one subfolder per table file
 ├── medias/                        <= frontend media (mp4/apng)
 ├── music/                         <= files loaded by the PlayMusic script command
 ├── pinmame/
@@ -70,7 +71,7 @@ Table Name (Manufacturer Year)/
 ├── serum/<rom>/                   <= Serum DMD colorization (see Altcolor)
 ├── vni/<rom>/                     <= PAL+VNI colorization (see Altcolor)
 ├── Table Name.UltraDMD/           <= FlexDMD/UltraDMD content (folder name set in the table script)
-└── user/                          <= script-saved values (VPReg.stg)
+└── user/                          <= script-saved values (VPReg.ini; a legacy VPReg.stg is still read)
 ```
 
 (File-Layout.md, §Table Folder Organization; layout tree also mirrored in Serum-Plugin.md / VNI-Plugin.md)
@@ -79,6 +80,17 @@ Table Name (Manufacturer Year)/
 - ROM name comes from `Const cGameName` in the table script, or from `vpinball.log` after a failed load
 - A legacy file layout is still supported for migration ease but **discouraged**; upstream may drop it
 - The community layout page is flagged in-source (2026-11-11) as **not yet updated for the new PinMAME `memmaps`/`gamedefs` folders** — expect per-table `pinmame/` subfolders beyond the tree above on recent builds ([raw/ExternalWikis/dekay-vpinball-wiki/repo/File-Layout.md](https://github.com/dekay/vpinball-wiki/wiki/File-Layout))
+
+## 10.9.0 Layout Details (Primary)
+
+From the official layout doc ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md), updated upstream 2026-11-27/28):
+
+- **`cache/` holds one subfolder per table file** (named after the *file*, not the table title, so read-only tables keep their cache), containing the compressed textures, `used_textures.xml`, and the `last_played` usage stamp. The frontend's scan maintains these caches: stale folders can be discarded and retention can be limited to the most recently played tables; only folders holding nothing but VPX cache files are removed — see [VPX Frontend](VPX%20Frontend.md)
+- **`autosave/`** stores Windows-editor autosaves of the table
+- **`user/VPReg.ini`** is the script-saved-values store; a legacy `VPReg.stg` is still read if present
+- The `.info` metadata file's VPX section counts plays as **`RunCount`** (older docs called it `StartCount`), alongside `Version`, `LastRun`, and cumulative `RunTime` — these statistics drive the frontend's 'last played' / 'play count' sorts
+- **Setting profiles**: if a profile name is set (`Global/ProfileName`), `<table name><profile>.ini` — then `<folder name><profile>.ini` — takes priority over the default table override file
+- Global and table override ini files can also be specified on the command line (`-Ini`, `-TableIni`) — see [Visual Pinball X](../projects/Visual%20Pinball%20X.md)
 
 ## Legacy Global Layout (Baller Era)
 
@@ -103,5 +115,6 @@ All mobile platforms ship a **built-in web server** (off by default) for uploadi
 - [Altcolor](Altcolor.md) — serum/ and vni/ colorization placement
 - [PuP Packs](PuP%20Packs.md) — pupvideos/ media packs
 - [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md) — .nix layout files (formerly .scv)
+- [VPX Frontend](VPX%20Frontend.md) — `medias/`, `.info` metadata, and texture-cache maintenance
 - [Pincab Setup](Pincab%20Setup.md) — cabinet-wide installation ordering
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)

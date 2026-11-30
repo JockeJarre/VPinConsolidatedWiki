@@ -51,12 +51,13 @@ Table Name (Manufacturer Year)/
 ├── Table Name.directb2s             ← Backglass
 ├── Table Name (Manufacturer Year).info  ← Metadata (JSON)
 ├── altsound/                        ← AltSound plugin files
-├── cache/                           ← Auto-generated cache
+├── autosave/                        ← Windows editor autosaves
+├── cache/                           ← Auto-generated cache, one subfolder per table file
 ├── music/                           ← For PlayMusic command
 ├── pinmame/roms/ pinmame/nvram/     ← PinMAME data
 ├── pupvideos/                       ← PinUp Player content
 ├── scripts/                         ← Additional scripts
-├── user/                            ← VPReg.stg (saved values)
+├── user/                            ← VPReg.ini (saved values; legacy VPReg.stg still read)
 └── medias/                          ← Frontend media files
 ```
 
@@ -76,21 +77,33 @@ Table Name (Manufacturer Year)/
 
 ## Command Line Options
 
+With **no command line at all**, VPX starts in the built-in frontend — see [VPX Frontend](../concepts/VPX%20Frontend.md).
+
 ```
 VPinballX.exe [options]
   -Play [file]           Load and play table
-  -Edit [file]           Load into editor
-  -PovEdit [file]        Camera mode, export POV on exit
-  -Primary               Force render on primary monitor
-  -DisableTrueFullscreen Force windowed mode
-  -ExtMinimized          Minimized with Pause Menu
-  -GLES [value]          Override global emission scale
+  -Edit [opt file]       Table editor: Win32 editor on Windows editor builds, live editor elsewhere
+                         (loading failure starts the editor as if no file was given)
+  -WinEdit [opt file]    Win32 editor (Windows editor build only)
+  -LiveEdit [opt file]   Live editor
+  -PovEdit [file]        Live-editing mode, export new POV on exit
+  -Pov [file]            Export POV and close
+  -Audit [file]          Audit the table
+  -ExtractVBS [file]     Export the table script and close
+  -Convert [src] [dst]   Convert between .vpx and VPZ pack formats (folder target = folder pack)
+  -TournamentFile [table] [tournament]  Convert a tournament file to .png
   -Ini [file]            Use custom settings file
+  -TableIni [file]       Use custom table settings file (needs a command with a table filename)
+  -PrefPath [path]       Custom preferences path
+  -LessCPUthreads        Limit parallel execution
+  -CaptureAttract [n] [fps] [file] [noloop]  Capture attract frames
+  -v                     Print version and quit
   -c1..c9 [param]        Custom params (GetCustomParam)
-  -CaptureAttract [n] [fps] [file]  Capture attract frames
-  -ListRes               List screen resolutions
-  -ListSnd               List sound devices
+  -Minimized             Deprecated; with -Play it disables the pause menu (ESC exits)
+  -ExtMinimized          Deprecated, silently ignored
 ```
+
+`-RegServer` / `-UnregServer` are Windows-editor-build-only; the legacy `-GLES` emission-scale override has been **removed** ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md), reworked upstream 2026-11-28/29)
 
 ## Scripting
 
@@ -125,10 +138,10 @@ VPX uses VBScript for table logic. See [VPX Scripting](../concepts/VPX%20Scripti
 Two rendering modes — see [VPX View Setup](../concepts/VPX%20View%20Setup.md) for details:
 
 ### Perspective Camera (Desktop)
-Traditional video game camera. Parameters: Player X/Y/Z, Look At, Field of View, offsets.
+Traditional video game camera, used when the 'View mode' is 'Legacy' or 'Camera'. Parameters: Camera X/Y/Z, Look At, Field Of View (25-90°), lens-shift offsets, Table X/Y/Z Scale, Viewport Rotation.
 
 ### Window Projection (Pincab)
-Designed for physical cabinets with TV screens. Simulates player positioned at the side. Parameters: Screen width/height (cm), inclination, Player X/Y/Z, table scales, offsets.
+Designed for physical cabinets with TV screens. Simulates player positioned at the side. Screen size/inclination and player position live in the in-game UI 'Cabinet Settings'; 'Cabinet Autofit Mode' auto-fits, Manual exposes per-table table scales, offsets, and window top/bottom Z offsets.
 
 ## VPX Lights and Rendering
 
@@ -138,6 +151,11 @@ See [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) fo
 - **Fading**: None (LED), Linear, Incandescent (physical filament temperature model at 2700K)
 - **Shadows**: Dynamic raytraced between balls and lightmaps
 - **Reflections**: Direct rendering on balls, reflection probes (10.8+)
+- **Ball shadows**: enabled per light ('Raytraced Ball Shadows'); pre-10.8 tables can auto-enable them on selected lights via the 'Ball Shadows heuristic for pre-10.8 tables' setting
+
+## VPX Frontend
+
+Since 10.9.0, starting VPX without arguments opens the built-in **mini frontend** (table wheel, media, `.info` editing, filters/sorting, jukebox attract mode, color-keyed themes, cabinet/desktop/FSS/XR layouts) — see [VPX Frontend](../concepts/VPX%20Frontend.md).
 
 ## VPX Stereo 3D
 
@@ -188,7 +206,15 @@ Client-server shared memory for external applications ([DMD](../concepts/DMD.md)
 
 ## LiveUI
 
-In-game editor allowing modification while a table plays. Supports orbit/pan/zoom viewport, grab/rotate/scale parts, and switching between startup state (persisted) and live state (animated). Key shortcuts: P (play/pause), G/R/S (grab/rotate/scale), F (fly camera).
+In-game editor allowing modification while a table plays. Supports orbit/pan/zoom viewport, grab/rotate/scale parts, and switching between startup state (persisted) and live state (animated). Panels live in a configurable area layout with the workspaces 'Layout', 'Library', 'Scripting', 'Backdrop', 'Blueprint'; the view kind follows the area type ('Viewport', 'Desktop Backdrop', 'Render Preview').
+
+Key shortcuts ([raw/VPX/repo/docs/LiveUI.md](https://github.com/vpinball/vpinball/blob/master/docs/LiveUI.md)):
+- **G / R / S** start a **modal transform** driven by the mouse (preference 'Blender Transform Keys', `Editor.NavBlenderTransform`, default on); during it `X`/`Y`/`Z` constrain to an axis (`Shift` = plane, press again for local), digits type a value, `Enter` confirms, `Esc`/right-click cancels; `F9` adjusts the last operation. With the preference off they select the gizmo operation instead
+- Edit mode: `F5` play test, `Shift + F5` VR play test, `Ctrl + Z` / `Ctrl + Shift + Z` (`Ctrl + Y`) undo/redo, `Ctrl + C`/`Ctrl + V` copy/paste at mouse, `Shift + D` duplicate & grab, `Ctrl + I` invert selection, `Tab` drag-point edit, `Shift + Tab` snapping, `Shift + A` add curve point else open the add-part popup
+- View & panels: `Home` frame the whole table, `Ctrl + Space` maximize/restore the area under the mouse, `Ctrl + F` focus the outliner search (filters accept `t:`/`m:`/`n:` prefixes), `T` tool shelf, `N` sidebar, `Keypad /` orbit lock, `Keypad 5` perspective/orthographic, `Keypad 1/3/7` front/right/top views (`Ctrl` = back/left/bottom); `Z` cycles shading, `F` toggles the UI (fly camera)
+- The legacy fly-over camera mode has been **removed** in 10.9.0, replaced by the LiveUI fly camera ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+
+The InGameUI (default `F12`) also hosts the settings pages (stereo, cabinet/point-of-view, nudge sensors, audio, VR) — see [VPX View Setup](../concepts/VPX%20View%20Setup.md), [VPX Stereo 3D](../concepts/VPX%20Stereo%203D.md), [VPX Accelerometer Input](../concepts/VPX%20Accelerometer%20Input.md).
 
 ## Late-2026 Upstream Changes (10.8.1 → 10.9.0 stream)
 
@@ -204,12 +230,21 @@ Captured from the 2026-11 raw refresh ([raw/VPX/repo/docs/Changelog.txt](https:/
 - **Per-table Physics Profile (10.8 vs 10.9)**: the table's physics properties gained a 'Physics Profile' option — existing tables keep 10.8 physics by default, the 10.9 profile enables the corrected physics engine behavior and is the default for new tables. 10.9 highlights: gates model the **actual moving wire/plate** (trigger-zone collider over the sweep between angle limits, ball-tracked contact solving) instead of static line segments, and **ramp side walls are exact sloped quads** (fixing ball escapes through dead zones on steep ramps and phantom hits under raised parts); full list of contact/friction/flipper-inertia fixes in the changelog ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-11-13/14)
 - **Version renumbered 10.8.1 → 10.9.0** (upstream 2026-11-20): the changelog header is now "VP 10.9.0 Changelog", Build Differences dates the BGFX build as "introduced with version 10.9.0", and docs carry the "10.9.0 Beta" applicability footer ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md))
 - **Physics Profile 10.9 refinements** (upstream 2026-11-20): gate wire/plate and spinner plate are now **pushed by ball contact under all physics profiles** (ball pushes the part ahead instead of it lagging/clipping, spinner keeps spinning after ball exit, rests on a stopped ball); 10.9-profile fixes: trigger/kicker volume edges no longer nudge the ball on Hit/Unhit, gate/spinner zones honor actual ball sizes (bigger balls no longer clip through ends), non-legacy kickers capture slow balls on raised surfaces, friction uncapped at 1, glass collider honors authored elasticity, playfield side walls under a **sloped glass** fixed, ramp-entrance duplicate collision and very-low-'Mech Strength' plunger release fixed ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
-- **'Audit & Fix' table optimizer**: new dialog detects table errors/quirks and semi-automatically re-encodes images/sounds/music to WebP/EXR/Opus at matched-quality compression for smaller shipped tables (upstream 2026-11-20, Changelog; corroborated by the community wiki's tip ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Table-Fixes-&-Performance-Optimizations.md](https://github.com/dekay/vpinball-wiki/wiki/Table-Fixes-&-Performance-Optimizations)))
+- **'Audit & Fix' table optimizer**: new dialog detects table errors/quirks and semi-automatically re-encodes images/sounds/music to WebP/EXR/Opus at matched-quality compression for smaller shipped tables (upstream 2026-11-20, Changelog; corroborated by the community wiki's tip ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Troubleshooting,-Table-Fixes-&-Performance-Optimizations.md](https://github.com/dekay/vpinball-wiki/wiki/Troubleshooting,-Table-Fixes-&-Performance-Optimizations)))
 - **Texture compression enabled by default** (BGFX, all platforms): GPU formats BC7/BC1/BC3 (ASTC/ETC2 on mobile, BC6H for HDR, RGB9E5/RG11B10F fallback) with a **per-table disk cache** that skips re-compression on reload and auto-prunes stale entries; force-disabled on DX9/GL; table loading further optimized with a closable progress loading screen ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - **Rendering additions** (upstream 2026-11-20): balls rendered as **analytically raytraced per pixel** (exact silhouette/shading, no mesh facets) plus raytraced true motion blur (BGFX only, not VR/headtracking), balls reflect nearby lights by bulb size/distance; AgX tonemapper matched to Blender/Godot ('punchy'/'golden' variants removed); 'Nuance'/'Lottes' CRT texture filtering with an LCD display profile (also in the Nixie/ScoreView plugin); FAAA anti-aliasing mode; MSAA in the multithreaded renderer; static parts prerendered over several frames ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - **Haptics & audio** (upstream 2026-11-20): optional **haptic audio output** cloning the playfield sound engine to a dedicated device for tactile transducers (off by default); gamepad rumble scaled by impact strength with per-source settings (bumper/slingshot/plunger/flipper/nudge); Arcade2TV-Pinball split audio; VPinMAME DIP-switch dialog, volume and F4/F5 keys moved into the InGameUI (with restart notice), per-source audio levels saved there
 - **Editor & workflow** (upstream 2026-11-20): copy/paste between VPX instances and between the Windows editor and LiveEditor via system clipboard; LiveEditor gains reference images (real-size scans/blueprints to trace), point-edit tools (bevel/arc/add point), 'Round Wall' tool, measure mode, Blender-style sidebar & orthographic views; script editor with syntax highlighting, autocomplete, go-to-definition, F7 syntax check and two-way sync with the Windows code view; saving writes a temp file first (old table kept on failure); loading of broken/malicious table/model/image files hardened; element names matched case-insensitively, table text stored as UTF-8 ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - **VR scene model revised** (upstream 2026-11-20): space references simplified from 4 (Room / Cabinet feet / Cabinet / Playfield) to 2 — the cabinet now rides inside the Playfield space — and OpenXR backends are supported **on Linux** → see [VPX VR Setup](../concepts/VPX%20VR%20Setup.md) ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md))
+- **Built-in mini frontend** (upstream 2026-11-24, docs `Frontend.md`): VPX started with no command line opens a table-wheel frontend running inside the player — catalog scan cache (`table-catalog.cache`), image/APNG/video media slots, in-game-UI chrome with Play / live-edit / Table Info / Manage Media / Rescan actions, favorites-tag-manufacturer-decade filters and five sort keys, a jukebox attract mode, cabinet/desktop/FSS/XR presentations, and color-keyed theme images with a bundled `base` theme → see [VPX Frontend](../concepts/VPX%20Frontend.md) ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md))
+- **Command line reworked** (upstream 2026-11-28/29): `-Edit` is cross-platform (Win32 editor on Windows editor builds, live editor elsewhere, filename optional), `-WinEdit` added, `-GLES` removed, `-Minimized`/`-ExtMinimized` deprecated and silently ignored (with `-Play`, `-Minimized` disables the pause menu so ESC exits), `-RegServer`/`-UnregServer` scoped to the Windows editor build ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md))
+- **Build flavor scope updated** (upstream 2026-11-27): the standalone player is now offered for **all platforms including Windows** (it avoids the VBScript scanning that causes sporadic stutters, using libwinevbs), the OpenGL flavor ships a standalone player for macOS/Linux, and the OpenVR VR support of the OpenGL build is marked **removed in 10.9.0** (VR is OpenXR in BGFX) ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md))
+- **Ball shadows for legacy tables** (upstream 2026-11-20): native ball shadows on certain bulb lights can be auto-enabled for pre-10.8 era tables through the 'Ball Shadows heuristic for pre-10.8 tables' setting (`Player.LegacyTableBallShadows`, default off); shadows are enabled per light with 'Raytraced Ball Shadows', and the light fading mode formerly shown as "LED" is now 'None' ('LED (None)' in the Windows editor) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), [raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md))
+- **Fly-over camera removed** (upstream 2026-11-28): the legacy fly-over camera mode is gone, replaced by the LiveUI fly camera; `F6` is now "Play Table, adjusting the user settings (Camera,...)" ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), [raw/VPX/repo/docs/Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt))
+- **Physics Profile 10.9 tuning note** (upstream 2026-11-27): the published flipper mass/strength recommendations assume the 10.8 profile (flipper inertia modeled as a rod); under the 10.9 profile inertia follows the flipper **shape**, so keeping the 10.8 swing means scaling Strength by `3 * I_shape / r^2` ([raw/VPX/repo/docs/PhysicValues.txt](https://github.com/vpinball/vpinball/blob/master/docs/PhysicValues.txt)); the 'Global Difficulty Level' is now the table Physics page's **Game Difficulty** (0-100%, player-overridable)
+- **In-play keys are remappable input actions** (upstream 2026-11-24): the in-play key list is documented as defaults remappable in the in-game menu — F12 menu, ESC exit, P pause, F11 performance overlay (macOS `F1`), `F10` stereo-mode select (in VR it cycles the desktop display mode), `-`/`=` volume, keypad 5 Align VR view, `D` debugger, `O` debug balls, `Left Alt + 1` tournament file, mirror table by holding both flipper buttons at table start ([raw/VPX/repo/docs/Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt))
+- **`RegistryKeys.txt` is now an ini-only-settings list** (upstream 2026-11-26): it documents settings read from `VPinballX.ini`/table `.ini` with **no UI exposure** — `PhysicsMaxLoops`, `Autostart` (delay before auto-start, needs `asenable`), `AutostartRetry`, `asenable`, `Mirror` (mirror the table left/right, nudge inputs follow; not in VR, also enabled by holding both flipper buttons at table start), `MinPhysLoopTime` (DirectX 9/OpenGL builds only). The registry-era `Exitconfirm`, `Volmod`, `PlungerFilter`, `PlungerNormalize` entries were dropped ([raw/VPX/repo/docs/RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt))
+- **VPZ pack names round-trip** (upstream 2026-11-26): when a file name is sanitized/deduplicated, the pack document carries a `name` property with the original unique name; part groups store their space reference in `reference_space` (0 inherit, 1 playfield, 2 room), the legacy `space_reference` field being read only for compatibility ([raw/VPX/repo/docs/VPZ File Format.md](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md))
 
 ## See Also
 
@@ -223,6 +258,7 @@ Captured from the 2026-11 raw refresh ([raw/VPX/repo/docs/Changelog.txt](https:/
 - [Pincab Setup](../concepts/Pincab%20Setup.md) — Physical cabinet configuration
 - [DMD](../concepts/DMD.md) — Digital Message Display
 - [VPX Standalone](../concepts/VPX%20Standalone.md) — Cross-platform builds (Linux/macOS/iOS/Android/Batocera)
+- [VPX Frontend](../concepts/VPX%20Frontend.md) — Built-in mini frontend (table wheel, themes, jukebox)
 - [VPX File Layout](../concepts/VPX%20File%20Layout.md) — Per-table layout, config paths, search priority
 - [VPX Debugging](../concepts/VPX%20Debugging.md) — Bisecting regressions, logs, crash reporting
 - [VPX VR Setup](../concepts/VPX%20VR%20Setup.md) — Operational VR configuration

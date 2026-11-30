@@ -27,10 +27,15 @@ The controller's microcontroller measures plunger speed directly at high frequen
     ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Pinscape-KL25Z-and-Pinscape-Pico-Controllers.md](https://github.com/dekay/vpinball-wiki/wiki/Pinscape-KL25Z-and-Pinscape-Pico-Controllers) — Primary: the Setup section above prescribes selecting both axes
 - The [Pinscape Build Guide](../sources/Pinscape%20Build%20Guide.md) documents several sensor options for the KL25Z generation, including potentiometer and optical approaches
 
-### Setup
-In VPX Keys dialog, select both:
-- **Plunger Position** axis
-- **Plunger Speed** axis (separate dropdown)
+### Setup (10.9.0 in-game sensor dialogs)
+Set up the plunger **while playing**, in the in-game menu: **Plunger Settings** → **Add a new plunger sensor** (or select an existing one) ([raw/VPX/repo/docs/Plunger Velocity Input User Guide.md](https://github.com/vpinball/vpinball/blob/master/docs/Plunger%20Velocity%20Input%20User%20Guide.md), rewritten upstream 2026-11-27):
+
+- **Position sensor**: the axis carrying the **plunger position**
+- **Velocity sensor**: the axis carrying the **plunger speed**
+- **Sensor unit** (velocity sensor): speed must be in **plunger travel lengths per second** (p.u./s, 1 = full travel). For Pinscape select **12.5 p.u/s [Pinscape plunger velocity]**; for other devices set **Unit scale** (default 1)
+- **Reversed axis**: enable it if the on-screen plunger moves opposite to the physical one
+- Changes apply **immediately** and are saved as application-wide settings (the pre-10.9 workflow required closing all tables in the editor after editing the Keys dialog)
+- The table's plunger must have **Mech Plunger** enabled to follow the analog input
 
 ## Script Properties
 
@@ -54,6 +59,7 @@ Methods: `Pullback()`, `Fire()`, `CreateBall()`
 - [VPX Scripting](VPX%20Scripting.md) — Plunger script interface
 - [Pinscape Controller](../projects/Pinscape%20Controller.md) — Common plunger-capable cabinet controller
 - [Pinscape Pico](Pinscape%20Pico.md) — Pico mapping guidance
+- [VPX Frontend](VPX%20Frontend.md) — Launch ball button in the frontend wheel
 
 
 

@@ -18,6 +18,16 @@ VPX renders the virtual world in **2 nested space references** used by table par
 
 Table files store cabinet-size information (glass height, playfield position inside the cabinet) which must match the cabinet model in the VR scene ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
 
+Parts are assigned to a space in their **part group properties** ('Inherit', 'Playfield', 'Room'; Inherit uses the parent group's space, the root defaulting to Playfield) ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md)). In VPZ packs the space reference is stored as `reference_space` (0 inherit, 1 playfield, 2 room); the older `space_reference` numbering is read only for compatibility ([raw/VPX/repo/docs/VPZ File Format.md](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md)).
+
+## User Interface in VR
+
+The in-game UI (`F12`) in VR is a **panel fixed in space**, operated by pointing a controller at it and clicking ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md), added upstream 2026-11-29):
+
+- While at least one controller points at an **interactive** UI panel, the controllers are reserved for pointing, clicking, and dragging on that UI — their Input Manager mappings are **suspended**, and resume when no controller points at the panel
+- Non-interactive overlays (performance, notifications, plumb) are rendered on the table glass
+- The XR frontend is submitted as a head-locked quad layer so the whole frontend UI is usable in a headset — see [VPX Frontend](VPX%20Frontend.md)
+
 ## Positioning Parameters (Primary)
 
 Transforms are computed from the *headset room positioning* plus the *target lockbar dimensions*; distances in cm, angles in degrees ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md)):
@@ -28,10 +38,14 @@ Transforms are computed from the *headset room positioning* plus the *target loc
 - **Adjusting while playing**: view move keys (numpad 8/2 up/down plus bindable front/back/left/right) nudge the room offset; **Align VR view** (numpad 5) recenters the room on the current head pose to the standing position defined by `Player.ScreenPlayerX/Y`; **controller recentering** — hold both controllers on the physical lockbar and enable the action, with `PlayerVR.ControllerCabYOffset` / `PlayerVR.ControllerCabZOffset` correcting controller-stand placement
 - **Seated play**: `PlayerVR.SeatedTilt` tilts the whole cabinet toward the player (view only, physics unchanged). The 10.8.1-beta `PlayerVR.LockFeetToGround` setting was **removed upstream 2026-11-20**, replaced by an option to unlock the feet from the real ground (e.g. to play a mini pin placed on a desk); a custom lockbar width can be measured with the controllers during view centering ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md))
 - **Desktop window & VR** (upstream 2026-11-20): while playing in VR the desktop window can show black, the full scene, the playfield only, or one eye mirrored; VR positioning is saved in the app settings; OpenXR backends are supported **on Linux** as well ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- **Enabling VR**: set the **VR** combo of the editor toolbar to *Enabled* (`PlayerVR.AskToTurnOn = 0`, default *Disabled*). For the WiVRn (Linux) and OXRSys (macOS → iPhone/Quest) streaming setups the docs tell you to set `AskToTurnOn = 0` in the `[PlayerVR]` section of `VPinballX.ini` directly, since those paths are typically driven outside the Windows editor. VR support via OpenVR in the OpenGL build is **removed in 10.9.0** — VR is OpenXR in the BGFX flavor ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md), [raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md), upstream 2026-11-27/29)
+- **In-play view keys**: 'Align VR view' is documented as the keypad-5 in-play action, remappable in the in-game menu ([raw/VPX/repo/docs/Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt)); in VR the stereo-selection action (`F10` by default) cycles the desktop display mode instead of stereo rendering ([raw/VPX/repo/docs/Stereo.md](https://github.com/vpinball/vpinball/blob/master/docs/Stereo.md))
 
 ## Augmented Reality (Primary)
 
-With PCVR, VPX supports augmented reality (passthrough) via **colorkeyed rendering**: use a VR streamer that supports colorkeyed passthrough (e.g. **Virtual Desktop**), set the keyed color to full black (all channels 0) with the lowest possible tolerance, enable the augmented-reality mode in VPX's in-game UI, and play tables that do not cover the whole environment with a virtual room ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md) — documented for 10.8.1 Beta)
+With PCVR, VPX supports augmented reality (passthrough) via **colorkeyed rendering**: use a VR streamer that supports colorkeyed passthrough (e.g. **Virtual Desktop**), set the keyed color to full black (all channels 0) with the lowest possible tolerance, enable **'Color Keyed Passthrough'** (`PlayerVR.UsePassthroughColor`) in the in-game UI's **VR Settings** page, and play tables that do not cover the whole environment with a virtual room ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md))
+
+On headsets with **native passthrough** (Meta Quest, `XR_FB_passthrough`), the same setting uses the headset's native passthrough — no streamer color key is needed (upstream 2026-11-29)
 
 ## Enabling VR Mode per Table
 
@@ -70,5 +84,6 @@ ASW (Oculus) / Motion Smoothing (SteamVR) renders half the frames and fakes the 
 - [VPX Stereo 3D](VPX%20Stereo%203D.md) — stereo rendering and output modes
 - [VPX View Setup](VPX%20View%20Setup.md) — non-VR camera setup
 - [VPX Latency](VPX%20Latency.md) — frame pacing concerns shared with VR
+- [VPX Frontend](VPX%20Frontend.md) — the XR frontend presentation (head-locked quad layer)
 - [Pinscape Pico](Pinscape%20Pico.md) — Android-Quest builds see VR tables via Force VR Rendering Mode ([VPX Standalone](VPX%20Standalone.md))
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)

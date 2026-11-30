@@ -1,0 +1,107 @@
+# VPX Frontend
+
+The **mini frontend** is the lightweight table wheel VPX starts by default (no command-line arguments), running inside the player as a session on an empty table. It scans table folders, presents tables with their media, launches them, and is themed through aspect-ratio layout images.
+
+> Source: Primary — the official frontend doc ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), added upstream 2026-11-24, VPX 10.9.0 Beta). For the standalone third-party frontend see [VPinFE](../projects/VPinFE.md); for the PinUp media frontend see [PinUp Player](../projects/PinUp%20Player.md).
+
+## Overview
+
+- Started by **default**: launching VPX without any command line option opens the frontend ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md))
+- Runs in the player, so it uses the same renderer, input, and plugin infrastructure as a playing table
+- Gamepad, cabinet, touch, keyboard, and (on XR builds) VR friendly
+- Table folders are listed in `Frontend.TableFolders` (semicolon-separated roots, scanned recursively) for `.vpx` tables, `.vpz` packs, and VPZ folder packs
+
+## Catalog and Scanning
+
+A private scan cache, `table-catalog.cache` in the preferences folder, keeps large collections responsive ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)):
+
+- Startup shows the previous scan snapshot first, then an asynchronous scan publishes newly discovered tables in batches, reusing unchanged sidecar/media details via filesystem stamps
+- The catalog is reconciled at the end of each scan so deleted/moved tables disappear; the cached catalog is never treated as authoritative (launch/edit actions validate that the table still exists, stale media fail gracefully, metadata is reread before write-back)
+- Table folders are watched while the frontend runs (with a low-frequency fallback where OS notifications are unavailable), debounced and rescanned incrementally
+- Completed scans maintain **per-table texture caches** under the scanned folders: stale cache folders can be discarded, and retention can be limited to the most recently played tables. Only folders holding nothing but VPX cache files (`used_textures.xml`, `last_played`, `textures/`) are removed — see [VPX File Layout](VPX%20File%20Layout.md)
+
+## Media
+
+Each `medias` slot accepts a still image (`.png`, `.jpg`, `.webp`, …), an animated image (`.apng`, or a `.png` carrying APNG chunks), or a video (`.mp4`, `.mkv`, `.webm`, `.avi`, `.mov`, `.mpg`, `.mpeg`, `.m4v`, `.f4v`, `.wmv`, `.flv`). Videos and animated images are decoded by the shared media service (FFmpeg runtime libraries, lazily loaded on Windows) and loop **muted**:
+
+- `(Wheel) table.mp4` animates the wheel cell, `(Backglass)` video plays in the preview pane and on the cabinet backglass window, etc.
+- When a media type has both a still and an animated file, the animated one wins
+- Decoding starts when media becomes visible and pauses when it scrolls out of view; unused sessions are closed
+- Media naming conventions (`(Playfield)`, `(Backglass)`, `(Topper)`, `(GameInfo)`) are part of the file layout — see [VPX File Layout](VPX%20File%20Layout.md)
+
+## Navigation and the Table View
+
+The table wheel is the base view: navigate with flipper buttons, UI navigation actions, arrow keys, or drag/tap on touch. Holding a direction scrolls continuously with ramping speed. The selected position is stored in `Frontend.LastTable`, so restarting returns to the same table.
+
+The in-game UI chrome (the same top tab bar, category rail, and bottom hint bar as the pause menu of a play session) opens over the wheel via the in-game UI toggle or Confirm, landing on the **Table** view; selecting **Games** closes it back to the wheel. Escape steps out of modals, then quits like **Quit**. The launch ball button plays the selected table directly.
+
+Top bar: **Games** (catalog) · **Table** (actions on the selection) · **Settings** (engine settings, incl. the frontend theme page) · **Plugins** · **About** · **Quit**.
+
+Table view actions: **Play**, **Edit in live editor**, **Table Info** (edit the `.info` metadata — title, description, manufacturer, year, authors — plus user fields rating, favorite, tags), **Manage Media** (list discovered media, deletion confirmed by a second press, files shared by loose tables of a folder are flagged), **Rescan tables**, and **Enter VR / Exit VR** on XR builds with a headset detected.
+
+## Filtering and Sorting
+
+The **Table Navigation** page (end of the Table section, after Manage Media) drives the wheel live and persists across sessions ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)):
+
+- **Filter** (`Frontend.NavFilter`): none (default), favorites only, by tag, by manufacturer, or by decade; the value (`Frontend.NavFilterValue`) is picked from values present in the catalog (deduplicated case-insensitively), the decade stored as its start year (e.g. `1990`). A non-matching filter shows an empty wheel; because metadata loads progressively, newly scanned tables can appear a moment after startup
+- **Sort** (`Frontend.NavSort`): title (default), year, manufacturer, last played, or play count, ascending or descending (`Frontend.NavSortAscending`); last-played/play-count use the engine play statistics, never-played tables order lowest, ties fall back to title
+- The magna-button jump generalizes to the active sort key: letter groups for title, value groups (same year / manufacturer / play date / play count) for the others
+
+## Jukebox Mode
+
+An attract mode for the base wheel. It starts after `Frontend.JukeboxIdleDelay` seconds (default 120, `0` disables) without meaningful input, when at least two tables in the filtered view carry displayable media; it never starts while a menu is open or a table is loading.
+
+- Advances every `Frontend.JukeboxTablePeriod` seconds (default 10) through a shuffled order, so no table repeats before the others have been shown; only rotation of the wheel selection — tables are never launched or edited
+- Only tables with media shown in the theme regions (playfield, backglass, instruction card) are visited; media-less tables are skipped
+- Wheel cells are not rendered while active (no wheel art, placeholder, or title text; art is not decoded/prefetched); the final selection is written back to `Frontend.LastTable`
+- The first meaningful input only exits the mode (mouse/VR-pointer movement does not count as input); `Frontend.JukeboxHideOverlays` (default on) hides theme overlays and the input hint bar during the mode
+
+## Presentations
+
+Layout is chosen from `Player.BGSet` and the display ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)):
+
+| Presentation | Layout |
+|--------------|--------|
+| **Cabinet** (`Player.BGSet` = cabinet) | Frontend in the playfield window; the selected table's media broadcast to backglass/score/topper through the ancillary renderer used by plugins — see [Backglass](Backglass.md) |
+| **Desktop** | Playfield media center, backglass media top left, table info top right, wheel at the bottom |
+| **Full Single Screen / mobile** (FSS or portrait display) | Backglass media above the projected playfield media, wheel at the bottom, touch-drag navigation |
+| **XR** (OpenXR builds) | A VR toggle at the center of the wheel screen; *Enter VR* (or the stereo selection action) restarts the frontend inside the headset as a head-locked quad layer, so the whole UI is available in VR. Playing a table from the XR frontend stays in VR — see [VPX VR Setup](VPX%20VR%20Setup.md) |
+
+## Themes
+
+A theme is a folder of media files named after the aspect ratio they target (`layout-21x9.webp`, `layout-9x16.webp`, …); files without a suffix act as a universal fallback.
+
+- `layout-AR.<img>` (required): a **color-keyed still image** map; each colored shape becomes a zone — green = playfield preview, blue = backglass preview, cyan = instruction card, yellow = table-information pane, red = wheel lower/upper bounds (scanned column by column, missing columns interpolated), magenta/white = reserved. Zone colors are RGB-cube vertices, so they survive lossy formats; transparent pixels and other colors are ignored, and absent zones hide that UI part
+- `underlay-AR.<img|video>` draws under the media and UI, `overlay-AR.<img|video>` over everything, `wheel-empty-AR.<img|video>` is the placeholder for tables with no wheel/playfield media (table name overlaid)
+- Underlay/overlay/wheel-empty accept the same still formats plus animated media, looping like table media
+- With several aspect-ratio variants, the closest one at least as wide as the display is used (widest available if none fits); images are fit to display height and centered, cropping the sides
+- Themes are discovered in the application `assets/frontend` folder (shipping the bundled `base` theme) and in every `Frontend.ThemeFolders` root; the active theme is `Frontend.Theme` (empty = first found), both managed from *Settings > Frontend Settings*. If no usable theme is found, a default layout matching the presentation is generated
+
+## Settings Reference
+
+| Setting | Description |
+|---------|-------------|
+| `Frontend.TableFolders` | Semicolon-separated root folders scanned recursively for tables |
+| `Frontend.SetupDone` | Set once the startup wizard has been proposed; it is not auto-opened again |
+| `Frontend.DisplaySignature` | Reserved, currently unused |
+| `Frontend.Theme` / `Frontend.ThemeFolders` | Active theme name / folders scanned for theme subfolders |
+| `Frontend.CacheDiscardStale` | Delete per-table cache folders whose table is gone (default enabled) |
+| `Frontend.TextureCacheLimit` | Keep texture caches for None, 1, 2, 5, 10, 25, 50, or Unlimited (default) most-recently-played tables |
+| `Frontend.JukeboxIdleDelay` / `Frontend.JukeboxTablePeriod` | Idle seconds before jukebox mode / seconds per table |
+| `Frontend.JukeboxHideOverlays` | Hide overlays and the hint bar during jukebox mode (default enabled) |
+| `Frontend.NavFilter` / `Frontend.NavFilterValue` | Filter type (0 none, 1 favorites, 2 tag, 3 manufacturer, 4 year) and its value |
+| `Frontend.NavSort` / `Frontend.NavSortAscending` | Sort key (0 title, 1 year, 2 manufacturer, 3 last played, 4 play count) and order |
+| `Frontend.LastTable` | Remembered wheel selection |
+
+## Command Line
+
+The frontend starts when no command is given; `-LiveEdit` starts the live editor and `-Edit` the table editor (the Win32 editor on Windows editor builds, the live editor elsewhere) — see [Visual Pinball X](../projects/Visual%20Pinball%20X.md) ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md)).
+
+## See Also
+
+- [Visual Pinball X](../projects/Visual%20Pinball%20X.md) — the engine embedding the frontend
+- [VPX File Layout](VPX%20File%20Layout.md) — `.info` metadata, `medias/` naming, per-table cache folders
+- [VPX Standalone](VPX%20Standalone.md) — player-only builds where the frontend is the main UI
+- [VPinFE](../projects/VPinFE.md) — the standalone cross-platform frontend
+- [Backglass](Backglass.md) · [Screen Configuration](Screen%20Configuration.md) — multi-display layout
+- [VPX VR Setup](VPX%20VR%20Setup.md) — the XR frontend presentation

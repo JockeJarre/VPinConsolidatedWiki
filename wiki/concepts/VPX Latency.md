@@ -42,22 +42,24 @@ Skips the standard solenoid emulation chain: applies flipper changes immediately
 - **Disable post-processing** — Reduces render time
 - **Disable V-Sync** if possible — Removes frame-sync wait
 - **TV/Monitor "Game Mode"** — Reduces display processing
-- **Latency Correction** — Renders balls at predicted position. Set to -1 (auto) or specific ms value
+- **Ball latency compensation** — balls are rendered at their **predicted** position (where they will be when the image is displayed, not where they are when the frame is prepared). As of the 10.9.0 docs this is **automatic, with no setting**, based on the predicted display time ([raw/VPX/repo/docs/Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md), updated upstream 2026-11-27)
   - ⚠️ CONFLICT (secondary source): VisualLatencyCorrection "Setting this value to `0` disables this correction, while `1` (the default) derives an appropriate value from the target FPS rate" — the archived page is internally inconsistent (it also says "Set to -1 (auto)")
-    ([raw/ExternalWikis/dekay-vpinball-wiki/repo/VPinball-Ini.md](https://github.com/dekay/vpinball-wiki/wiki/VPinball-Ini), **ARCHIVED in-source**) — Primary: "Set to -1 (auto)". Version drift: the archived ini doc is a historic snapshot; verify against the shipped `Default_VPinballX.ini`
+    ([raw/VPX/repo/docs/Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md) said "-1 (auto) or your measured ms" until 2026-11-27; the archived ini doc ([raw/ExternalWikis/dekay-vpinball-wiki/repo/VPinball-Ini.md](https://github.com/dekay/vpinball-wiki/wiki/VPinball-Ini), **ARCHIVED in-source**) describes a pre-10.9 setting surface) — Primary (current): the correction is automatic and no longer user-set. Version drift; historic snapshots only
+- **Synchronization / Max. Prerendered Frames** — the current settings pair: 'Frame Pacing' with **1** prerendered frame favors lowest latency, 'Frame Pacing'/'Vertical Sync'/'Adaptive Sync' with up to **3** prerendered frames favor stable framerate (range 1-3, default 1; not supported by OpenGL; BGFX uses 'Vertical Sync' instead of 'Adaptive Sync', and neither setting applies in VR) ([raw/VPX/repo/docs/Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md))
 - **SyncMode / V-Sync** — this page says "Disable V-Sync if possible"
   - ⚠️ CONFLICT (secondary source): syncmode `0` "leads to input latency, render latency" (frame-pacing regime); the archived doc enumerates "3 - Frame Pacing (default)" and states the **BGFX build "only supports syncmode values of 0 and 1"**
     ([raw/ExternalWikis/dekay-vpinball-wiki/repo/VPinball-Ini.md](https://github.com/dekay/vpinball-wiki/wiki/VPinball-Ini), **ARCHIVED in-source**) — Primary: disable V-Sync for lowest latency. The archived enumeration predates current builds; the BGFX 0/1-only note is worth verifying against current releases
 
-## Registry Keys
+## Ini-Only Tuning Keys
 
-Settings keys from the registry era (VPX 10.7 and earlier); as of 10.8 settings live in `VPinballX.ini` — see [VPX File Layout](VPX%20File%20Layout.md).
+Settings read from `VPinballX.ini` (or a table `.ini`) that have **no UI exposure** — the file that used to document registry keys from the VPX 10.7 era was rewritten as an ini-key list upstream 2026-11-26 ([raw/VPX/repo/docs/RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt)); see [VPX File Layout](VPX%20File%20Layout.md).
 
 | Key | Description |
 |-----|-------------|
-| `EnableLegacyMaximumPreRenderedFrames` | Force VP9.x pre-rendered frame discard |
-| `MinPhysLoopTime` | Artificially extend physics loop (microseconds, 900 recommended) |
-| `PhysicsMaxLoops` | Override max physics iterations per frame |
+| `PhysicsMaxLoops` | Default maximum physics iterations per frame for tables that do not define their own ("hacky, should not be used anymore") |
+| `MinPhysLoopTime` | Artificially extend the physics loop (microseconds, 900 recommended) to give inputs more read opportunities — **DirectX 9/OpenGL builds only** |
+| `Autostart` / `AutostartRetry` / `asenable` | Auto-press Start after table load (delay in 1/100 s, retry delay, and the enable switch) |
+| `Mirror` | Mirror the table left/right; nudge inputs follow (not in VR; also enabled by holding both flipper buttons during table start) |
 
 ## See Also
 

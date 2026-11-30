@@ -21,7 +21,7 @@ VPX renders lights as flat surfaces:
 ## Light Fading Modes
 
 ### None (LED)
-Instantaneous on/off — simulates modern LED inserts.
+Instantaneous on/off — simulates modern LED inserts. Shown as **'LED (None)'** in the Windows editor; the doc lists the three fading behaviors as incandescent, 'None' (LED), and linear ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md))
 
 ### Linear
 Simple interpolation between on and off states.
@@ -35,15 +35,17 @@ Physical model simulating filament temperature:
 
 ## Shadows
 
-Dynamic **raytraced shadows** between balls and lightmaps:
-- Computed from light source position and bulb radius (0.1 inches)
-- Shadow softness depends on ball-to-bulb distance and radii
-- Enabled per-light via `Shadows` property (0=off, 1=raytraced)
+Dynamic **raytraced shadows** only exist between balls and lightmaps (light objects, or flashers/primitives used as the lightmap), computed by raytracing between the ball and the light source as defined in the editor (the defined surface offset by its z property) ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md)):
+- Shadow softness depends on ball-to-bulb distance and radii (bulb radius 0.1 inches)
+- Enabled per light with **'Raytraced Ball Shadows'** (script: `Shadows` property, 0=off, 1=raytraced)
 - Added in VPX 10.8
+- **Pre-10.8 tables**: the 'Ball Shadows heuristic for pre-10.8 tables' setting (`Player.LegacyTableBallShadows`, **default off**, for compatibility) enables shadows automatically on selected lights, since native ball shadows on certain bulb lights were only introduced with 10.8 ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md), upstream 2026-11-20)
 
 ## Reflections
 
 ### Ball Reflections
+Since 10.9.0 the balls themselves are **analytically raytraced per pixel** (exact silhouette and shading, no mesh facets), with a raytraced true motion blur in BGFX (not in VR / headtracking), and they reflect nearby lights according to bulb size and distance ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
+
 Direct rendering of lights on ball surfaces. Controlled per-light:
 - `ShowReflectionOnBall` property
 - Lights set to "None" fading can still have reflections enabled separately

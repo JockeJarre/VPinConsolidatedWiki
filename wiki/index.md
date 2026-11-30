@@ -50,7 +50,8 @@ Catalog of all pages in this wiki.
 
 ### VPX platforms and operation
 
-- [VPX Debugging](concepts/VPX%20Debugging.md) — Bisecting regressions, logs, frame capture, crash reporting
+- [VPX Debugging](concepts/VPX%20Debugging.md) — First-line troubleshooting, bisecting regressions, logs, frame capture, crash reporting
+- [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, media, themes, settings, jukebox, XR
 - [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority
 - [VPX Nixie Plugin](concepts/VPX%20Nixie%20Plugin.md) — Script-free DMD window with .nix layout files (formerly ScoreView)
 - [VPX Standalone](concepts/VPX%20Standalone.md) — Cross-platform VPX builds: Linux, macOS, iOS, Android, Batocera

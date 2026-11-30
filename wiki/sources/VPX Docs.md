@@ -1,6 +1,6 @@
 # VPX Docs (Source Summary)
 
-Summary of the local Visual Pinball X documentation snapshot in [raw/VPX/repo/docs](https://github.com/vpinball/vpinball/tree/master/docs) (40 files in the current mirror at the top level, 79 including `img/` media; refreshed 2026-11-21). Run `update-raw.ps1` to refresh it before re-ingesting.
+Summary of the local Visual Pinball X documentation snapshot in [raw/VPX/repo/docs](https://github.com/vpinball/vpinball/tree/master/docs) (39 files in the current mirror at the top level, 78 including `img/` media; refreshed 2026-11-30). Run `update-raw.ps1` to refresh it before re-ingesting.
 
 ## Canonical Upstream
 
@@ -8,7 +8,7 @@ Summary of the local Visual Pinball X documentation snapshot in [raw/VPX/repo/do
 
 ## Source Files
 
-Current snapshot file count: 40 top-level files (79 including `img/` media). The table below lists the core files currently referenced by the wiki.
+Current snapshot file count: 39 top-level files (78 including `img/` media) — `Frontend.md` was added upstream 2026-11-24 and `layoutGuideline.txt` / `vp10_issues.txt` were removed. The table below lists the core files currently referenced by the wiki.
 
 | File                                                                                                                     | Topic                      |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
@@ -21,6 +21,7 @@ Current snapshot file count: 40 top-level files (79 including `img/` media). The
 | [VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md)                                                                                     | OpenXR VR spaces, positioning, AR |
 | [Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md)                                                                         | Latency analysis           |
 | [LiveUI.md](https://github.com/vpinball/vpinball/blob/master/docs/LiveUI.md)                                                                           | In-game editor             |
+| [Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)                                                                       | Built-in mini frontend (added upstream 2026-11-24) |
 | [Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md)                                                             | CLI options                |
 | [FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md)                                                                   | Directory structure        |
 | [Plunger Velocity Input User Guide.md](https://github.com/vpinball/vpinball/blob/master/docs/Plunger%20Velocity%20Input%20User%20Guide.md)             | Plunger velocity setup     |
@@ -35,11 +36,9 @@ Current snapshot file count: 40 top-level files (79 including `img/` media). The
 | [Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)                                                                   | 10.8.1 changelog           |
 | [Changelog_Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog_Scripts.txt)                                                   | System-script changelog    |
 | [Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt)                                                                       | Keyboard shortcuts         |
-| [RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt)                                                             | Registry configuration     |
+| [RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt)                                                             | Ini-only (no-UI) settings  |
 | [Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Scripts.txt)                                                                       | Script notes               |
 | [CommandReference.txt](https://github.com/vpinball/vpinball/blob/master/docs/CommandReference.txt)                                                     | Internal command reference |
-| [layoutGuideline.txt](https://github.com/vpinball/vpinball/blob/master/docs/layoutGuideline.txt)                                                       | Table layout tips          |
-| [vp10_issues.txt](https://github.com/vpinball/vpinball/blob/master/docs/vp10_issues.txt)                                                               | Known issues               |
 
 ## Key Takeaways
 
@@ -52,8 +51,9 @@ Current snapshot file count: 40 top-level files (79 including `img/` media). The
 - Open Pinball Device is the emerging standard for cabinet controllers
 - SharedMemory API enables external apps (DMD, backglass, tools) to interface with VPX
 - Comprehensive upgrade guides for 10.8 and 10.9.0 (input system rewrite)
+- Since 10.9.0, VPX with no command line starts its own built-in mini frontend (table wheel, media, themes) — see [VPX Frontend](../concepts/VPX%20Frontend.md)
 
-## Late-2026 Changes (re-ingested 2026-11-04, 2026-11-06, 2026-11-14, 2026-11-21)
+## Late-2026 Changes (re-ingested 2026-11-04, 2026-11-06, 2026-11-14, 2026-11-21, 2026-11-30)
 
 Upstream docs moved substantially since the April 2026 ingest ([Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), [Changelog_Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog_Scripts.txt)):
 
@@ -69,12 +69,18 @@ Upstream docs moved substantially since the April 2026 ingest ([Changelog.txt](h
 - **Per-table Physics Profile 10.9 documented in the Changelog (upstream 2026-11-13/14)**: a per-table 'Physics Profile' option in the table's physics properties (default 10.8; new tables use 10.9) opts into the corrected physics engine behavior — including a rewritten **gate** model (the collider is a trigger zone tracking the actual moving wire/plate between its angle limits, stopping the ball only when the wire cannot follow) and exact **sloped quad ramp side walls** (replacing subdivided rectangles whose dead zones let balls escape on steep sections) → filed in [Visual Pinball X](../projects/Visual%20Pinball%20X.md) ([Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - **Dev stream renumbered 10.8.1 → 10.9.0 (upstream 2026-11-20)**: [Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt) is now "VP 10.9.0 Changelog"; [Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md) dates the BGFX build as "introduced with version 10.9.0"; "Upgrading Table 10.8.1.md" renamed to [Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md); doc footers read "10.9.0 Beta" (top-level file count unchanged at 40)
 - **VR.md space-reference model revised (upstream 2026-11-20)**: the 4 nested space references (Room / Cabinet feet / Cabinet / Playfield) collapse to **2** (Room + Playfield, the cabinet riding inside the playfield space); `PlayerVR.LockFeetToGround` removed from the settings reference (feet-unlock option, controller-measured lockbar width); desktop-window-during-VR display options (black / full scene / playfield only / one eye mirrored); OpenXR backends on Linux → re-filed in [VPX VR Setup](../concepts/VPX%20VR%20Setup.md) ([VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md))
+- **Mini frontend documented (new doc `Frontend.md`, upstream 2026-11-24, expanded 2026-11-28/29)**: VPX now starts into a built-in table-wheel frontend when no command is given — catalog scan cache, media (image/APNG/video) slots, in-game-UI chrome with table actions, filtering/sorting, jukebox attract mode, cabinet/desktop/FSS/XR presentations, and color-keyed theme images → filed in [VPX Frontend](../concepts/VPX%20Frontend.md) ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md))
+- **Command line reworked (upstream 2026-11-28/29)**: `-Edit` is cross-platform (Win32 editor on Windows editor builds, live editor elsewhere, filename optional), new `-WinEdit`, `-GLES` removed, `-Minimized`/`-ExtMinimized` deprecated (with `-Play`, `-Minimized` disables the pause menu so ESC exits), `-RegServer`/`-UnregServer` marked Windows-editor-build-only ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md), [raw/VPX/repo/docs/CommandLineParameters.txt](https://github.com/vpinball/vpinball/blob/master/docs/CommandLineParameters.txt))
+- **In-game hotkeys documented as remappable (upstream 2026-11-24)**: `Hotkeys.txt` now lists the default in-play bindings as remappable in the in-game menu — F12 menu, ESC exit, P pause, F11 performance overlay (macOS F1), F10 stereo-mode select, `-`/`=` volume, keypad 5 Align VR view, D debugger, O debug balls, Left Alt+1 tournament file, and mirror-table by holding both flipper buttons at table start ([raw/VPX/repo/docs/Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt))
+- **`RegistryKeys.txt` rewritten as an ini-only-settings list (upstream 2026-11-26)**: the registry-era wording is gone — the file now documents settings read from `VPinballX.ini`/table `.ini` that have **no UI exposure** (`PhysicsMaxLoops`, `Autostart`, `AutostartRetry`, `asenable`, `Mirror`, `MinPhysLoopTime`); `Exitconfirm`, `Volmod`, `PlungerFilter`, `PlungerNormalize` were dropped from the list, and `MinPhysLoopTime` is scoped to DirectX 9/OpenGL builds ([raw/VPX/repo/docs/RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt))
+- **Documentation refresh wave (upstream 2026-11-24/27)**: nudge/plunger/OPD guides rewritten around the 10.9 in-game sensor dialogs, view-setup and stereo pages re-scoped to the in-game UI, live-editor shortcut list expanded, latency page notes automatic ball-latency prediction, mobile touch-zone map restructured, build-flavor page restructured (OpenGL/OpenVR status, standalone player on Windows) → filed in [VPX Accelerometer Input](../concepts/VPX%20Accelerometer%20Input.md), [VPX View Setup](../concepts/VPX%20View%20Setup.md), [VPX Stereo 3D](../concepts/VPX%20Stereo%203D.md), [VPX Latency](../concepts/VPX%20Latency.md), [VPX Standalone](../concepts/VPX%20Standalone.md), [Visual Pinball X](../projects/Visual%20Pinball%20X.md)
 - **Changelog feature wave (upstream 2026-11-20)**: 'Audit & Fix' table optimizer (WebP/EXR/Opus re-encode), texture compression enabled by default with per-table GPU-format disk cache, analytically raytraced balls + motion blur, AgX tonemapper matched to Blender/Godot, Nuance/Lottes CRT filtering + LCD profile, FAAA AA, MSAA in the multithreaded renderer, haptic audio output for tactile transducers, VPinMAME DIP/volume into InGameUI, LiveEditor tool additions (reference images, point edit, measure, script-editor IDE features), cross-instance clipboard, gate/spinner ball-contact physics refinements → filed in [Visual Pinball X](../projects/Visual%20Pinball%20X.md) ([Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 
 ## Wiki Pages Generated
 
 - [Visual Pinball X](../projects/Visual%20Pinball%20X.md) — Project page
 - [VPX Scripting](../concepts/VPX%20Scripting.md) — Concept page
+- [VPX Frontend](../concepts/VPX%20Frontend.md) — Concept page
 - [VPX View Setup](../concepts/VPX%20View%20Setup.md) — Concept page
 - [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) — Concept page
 - [VPX Stereo 3D](../concepts/VPX%20Stereo%203D.md) — Concept page

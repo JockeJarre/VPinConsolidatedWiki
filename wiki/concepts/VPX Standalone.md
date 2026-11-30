@@ -40,12 +40,16 @@ Script-compatibility bugs are tracked in `standalone/docs/vbscript.md`; the **js
 ## Mobile Specifics
 
 - **`.vpxz` packaging** (table + zipped ROM + sidecar scripts in one zip) with the **built-in web server** for file transfer — see [VPX File Layout](VPX%20File%20Layout.md)
-- Touch controls: coin, menu, magna-save, nudge, flippers, start, plunger (long-press); keyboard map: 5=Coin, End=coin door, Return=plunger; gamepad: shoulders=flippers, sticks=magna
+- **Touch zones** (invisible areas): top strip left quarter = coin, top strip second quarter = extra ball (the modern buy-in button), top strip right half = in-game menu, upper half left/right = nudge left/right, lower left/right = flippers, lower middle = nudge forward, **below the flippers** left/right = magna-save, bottom middle = lockbar button (the modern fire button), bottom left = start game, bottom right = plunger (hold to pull back, release to launch) ([raw/VPX/repo/docs/Mobile.md](https://github.com/vpinball/vpinball/blob/master/docs/Mobile.md), zone map restructured upstream 2026-11-27)
+  - The zones are shown on screen with their names for the first few table starts; **Enable Touch Overlay** in the in-game menu shows them permanently, and the areas light up while touched
+  - The phone's motion sensors are **not** used for nudging — touch zones or a game controller only; flippers, bumpers, and slingshots give **haptic feedback** on iPhone, Android phones, and Quest controllers, with the strength set in **Input Settings**
+- Keyboard map: 5=Coin, End=coin door, Return=plunger; gamepad: shoulders=flippers, sticks=magna
 - Settings of note: **Graphics backend** (Vulkan/OpenGLES), **Max Texture Dimensions** (lower on low-RAM devices — out-of-memory protection), Force VR Rendering Mode, display modes (FullSingleScreen/Cabinet/Desktop)
 - Android storage: tables on **internal memory** — external copies import at start and delete on exit (minutes per VPXZ). App data creep is real: fresh install ≈200 MB, >10 GB after cycling 100+ tables; a delete+reinstall is recommended after major updates (missing ini keys can crash)
 - ROM audio UI: the PinMAME `~` channel-volume and Tab dip-switch keys are **not supported in Standalone**; on Linux, run the `xpinmame-linux-x64` GitHub Actions artifact (`XLIB_SKIP_ARGB_VISUALS=1 ./xpinmame -rompath … -dsp-plugin oss <rom>`; OSS audio via `osspd`/`padsp`), edit with `~`/Tab, then copy the produced `.cfg` files into the table's `pinmame/cfg/` ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux)
 - **iOS renders one window at a time** (SDL limitation): B2S backglass and PuP overlays unsupported; Linux/macOS multi-window works via window managers (see [Screen Configuration](Screen%20Configuration.md), [VPinFE](../projects/VPinFE.md))
 - External DMD: **ZeDMD / ZeDMD-WiFi / Pixelcade**, via DMDServer (libdmdutil; easiest as ZeDMDOS on a Raspberry Pi) or direct WiFi on Android
+- The iPhone/iPad App Store build requires **iOS 26.6 or later** (Android: 64-bit device running Android 13+) ([raw/VPX/repo/docs/Mobile.md](https://github.com/vpinball/vpinball/blob/master/docs/Mobile.md), raised upstream 2026-11-26)
 - Haptics (iOS/Android), iOS 18 Game Mode, Serum [Altcolor](Altcolor.md), AltSound supported on iOS
 
 ## Batocera

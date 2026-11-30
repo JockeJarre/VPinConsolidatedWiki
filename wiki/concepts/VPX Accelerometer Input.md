@@ -35,15 +35,23 @@ The controller performs integration internally: `velocity = Σ(acceleration × �
 
 The KL25Z generation documented in the [Pinscape Build Guide](../sources/Pinscape%20Build%20Guide.md) also stresses cabinet mounting details: mount the board flat, square with the cabinet, close to the front, and firmly attached so the accelerometer tracks cabinet motion accurately.
 
-### Setup in VPX
-1. Check **"Analog Nudge Input is Velocity"**
-2. **UNCHECK** "Enable Nudge Filter" (that's only for acceleration input)
-3. Set X/Y gain percentages (experiment with Nudge Test Table)
-4. Configure board mounting orientation and rotation settings
+### Setup in VPX (10.9.0 in-game sensor dialogs)
+
+The nudge sensors are configured **while playing**, in the in-game menu: **Nudge & Tilt Settings** → **Add a new nudge sensor** (or select an existing one). Adding the sensor enables it and changes apply immediately ([raw/VPX/repo/docs/Accelerometer Velocity Input User Guide.md](https://github.com/vpinball/vpinball/blob/master/docs/Accelerometer%20Velocity%20Input%20User%20Guide.md), rewritten upstream 2026-11-27):
+
+1. **Nudge Sensor Type**: **Intent Sensor**, or **Cabinet Sensor** for a high-frequency, low-latency, noise-free sensor in a real cabinet (velocity axes are not offered for the **Game Controller** type — see the game-controller nudge mode in [Visual Pinball X](../projects/Visual%20Pinball%20X.md))
+2. **Side velocity sensor** / **Front velocity sensor**: select the axes carrying the **velocity** readings (KL25Z: `RX`/`RY`; Pinscape Pico: the axes assigned to `nudge.vx`/`nudge.vy`)
+3. **Sensor unit**: velocities must be in m/s — for Pinscape pick **0.2048 m/s [Pinscape nudge velocity]**, otherwise set the **Unit scale** (default 1)
+4. Optional: also map **Side/Front acceleration sensor** (unit 1/2/4/8 Gravity or a custom m/s² scale). With both channels mapped, **VP calibrates the gain between the two channels and combines them** — no manual gain fiddling
+5. **Nudge Strength** (0-200%, default 100%) scales the sensor's effect; **Cabinet Weight** (Cabinet Sensor only, default 113 kg) converts measured acceleration into force on the simulated cabinet
+6. Orientation: map the axis that moves with side-to-side nudges to **Side**, front-to-back to **Front**, and enable **Reversed axis** if a direction is inverted. The sensor page **plots the readings live**, which is how to check directions and scale
+
+The pre-10.9 checklist ("Analog Nudge Input is Velocity", unchecking "Enable Nudge Filter", X/Y gain percentages, board-mounted-face-up + accelerometer rotation) is the historic Windows-editor UI; the equivalent choices are the sensor type, unit, and orientation fields above.
 
 ## See Also
 
 - [Pinscape Pico](Pinscape%20Pico.md) — Pico nudge mapping (2-G acceleration unit, 0.2048 m/s velocity unit)
+- [VPX Debugging](VPX%20Debugging.md) — Nudge/physics regression bisection
 - [Visual Pinball X](../projects/Visual%20Pinball%20X.md) — The engine handling nudge input
 - [Open Pinball Device](Open%20Pinball%20Device.md) — New HID interface for accelerometer
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) — Related input system for plunger
