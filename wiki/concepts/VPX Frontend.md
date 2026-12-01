@@ -29,6 +29,15 @@ Each `medias` slot accepts a still image (`.png`, `.jpg`, `.webp`, …), an anim
 - Decoding starts when media becomes visible and pauses when it scrolls out of view; unused sessions are closed
 - Media naming conventions (`(Playfield)`, `(Backglass)`, `(Topper)`, `(GameInfo)`) are part of the file layout — see [VPX File Layout](VPX%20File%20Layout.md)
 
+### Audio Media
+
+The `(Audio)` and `(AudioLaunch)` slots accept an **audio file** (`.mp3`, `.ogg`, `.opus`, `.wav`, `.flac`), played on the **backglass sound device** at the backglass volume scaled by `Frontend.TableAudioVolume` ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-11-29):
+
+- With `Frontend.TableAudio` (default enabled), the selected table's `(Audio)` media **loops** once the selection has been still for a moment; it stops when the selection changes, while a menu is open, and when a table is launched
+- With `Frontend.LaunchAudio` (default enabled), the `(AudioLaunch)` media plays **once** when a table is launched
+
+See [Backglass](Backglass.md) for the backglass display/audio device.
+
 ## Navigation and the Table View
 
 The table wheel is the base view: navigate with flipper buttons, UI navigation actions, arrow keys, or drag/tap on touch. Holding a direction scrolls continuously with ramping speed. The selected position is stored in `Frontend.LastTable`, so restarting returns to the same table.
@@ -79,16 +88,20 @@ A theme is a folder of media files named after the aspect ratio they target (`la
 
 ## Settings Reference
 
+The frontend is reached through the **startup wizard** (in-game UI, proposed on start until it is finished or dismissed with 'Don't ask again' — `Frontend.SetupDone`): display mode, physical displays, output layout, cabinet dimensions and table folders, with an existing setup offered as the starting point and outputs assigned to a disconnected display moved to a free one; it can be re-run from the settings ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-11-29; see [Screen Configuration](Screen%20Configuration.md)).
+
 | Setting | Description |
 |---------|-------------|
 | `Frontend.TableFolders` | Semicolon-separated root folders scanned recursively for tables |
-| `Frontend.SetupDone` | Set once the startup wizard has been proposed; it is not auto-opened again |
+| `Frontend.SetupDone` | Set when the startup wizard is **finished or dismissed with 'Don't ask again'**: it is not auto-opened anymore |
 | `Frontend.DisplaySignature` | Reserved, currently unused |
 | `Frontend.Theme` / `Frontend.ThemeFolders` | Active theme name / folders scanned for theme subfolders |
 | `Frontend.CacheDiscardStale` | Delete per-table cache folders whose table is gone (default enabled) |
 | `Frontend.TextureCacheLimit` | Keep texture caches for None, 1, 2, 5, 10, 25, 50, or Unlimited (default) most-recently-played tables |
 | `Frontend.JukeboxIdleDelay` / `Frontend.JukeboxTablePeriod` | Idle seconds before jukebox mode / seconds per table |
 | `Frontend.JukeboxHideOverlays` | Hide overlays and the hint bar during jukebox mode (default enabled) |
+| `Frontend.TableAudio` / `Frontend.LaunchAudio` | Play the selected table's `(Audio)` media while browsing / the `(AudioLaunch)` media when launching (both default enabled) |
+| `Frontend.TableAudioVolume` | Volume of the table audio medias, in percent of the backglass volume (default 100) |
 | `Frontend.NavFilter` / `Frontend.NavFilterValue` | Filter type (0 none, 1 favorites, 2 tag, 3 manufacturer, 4 year) and its value |
 | `Frontend.NavSort` / `Frontend.NavSortAscending` | Sort key (0 title, 1 year, 2 manufacturer, 3 last played, 4 play count) and order |
 | `Frontend.LastTable` | Remembered wheel selection |

@@ -20,6 +20,10 @@ Table files store cabinet-size information (glass height, playfield position ins
 
 Parts are assigned to a space in their **part group properties** ('Inherit', 'Playfield', 'Room'; Inherit uses the parent group's space, the root defaulting to Playfield) ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md)). In VPZ packs the space reference is stored as `reference_space` (0 inherit, 1 playfield, 2 room); the older `space_reference` numbering is read only for compatibility ([raw/VPX/repo/docs/VPZ File Format.md](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md)).
 
+## Rendering in VR
+
+- Supersampling (**FSAA**, now bicubic downsampling) is used in VR as well, **replacing the former VR resolution factor** ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-11-29)
+
 ## User Interface in VR
 
 The in-game UI (`F12`) in VR is a **panel fixed in space**, operated by pointing a controller at it and clicking ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md), added upstream 2026-11-29):
