@@ -24,6 +24,7 @@ Catalog of all pages in this wiki.
 
 ### Tables, displays, and rendering
 
+- [VPX 10.9 Overhaul](concepts/VPX%2010.9%20Overhaul.md) — Version lines 10.8 vs 10.9: BGFX renderer, Physics Profile 10.9, OpenXR-only VR, built-in frontend
 - [Backglass](concepts/Backglass.md) — Digital backglass panels with lamp animations (.directb2s files)
 - [B2S Plugins](concepts/B2S%20Plugins.md) — B2S Backglass Server plugin architecture (DOF, PinUp Player)
 - [DMD](concepts/DMD.md) — Dot Matrix Display for scores, animations, and game information

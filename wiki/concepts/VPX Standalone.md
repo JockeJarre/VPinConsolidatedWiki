@@ -84,3 +84,4 @@ Help channels: Virtual Pinball Discord `#vpx-standalone` / `#vpx-standalone-mobi
 - [PuP Packs](PuP%20Packs.md) — PuP status on Standalone
 - [Pinscape Pico](Pinscape%20Pico.md) — matching controller platform
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

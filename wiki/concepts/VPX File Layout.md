@@ -118,3 +118,4 @@ All mobile platforms ship a **built-in web server** (off by default) for uploadi
 - [VPX Frontend](VPX%20Frontend.md) — `medias/`, `.info` metadata, and texture-cache maintenance
 - [Pincab Setup](Pincab%20Setup.md) — cabinet-wide installation ordering
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

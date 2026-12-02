@@ -69,5 +69,4 @@ Settings read from `VPinballX.ini` (or a table `.ini`) that have **no UI exposur
 - [VPX View Setup](VPX%20View%20Setup.md) — Rendering mode affects visual latency
 - [VPX VR Setup](VPX%20VR%20Setup.md) — Frame pacing (ASW/Motion Smoothing) in VR
 - [VPX Debugging](VPX%20Debugging.md) — Performance levers (textures, PreRenderLimit, AO)
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

@@ -57,6 +57,4 @@ The pre-10.9 checklist ("Analog Nudge Input is Velocity", unchecking "Enable Nud
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) — Related input system for plunger
 - [VPX Latency](VPX%20Latency.md) — Input latency considerations
 - [Pinscape Controller](../projects/Pinscape%20Controller.md) — Common accelerometer-based cabinet controller
-
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

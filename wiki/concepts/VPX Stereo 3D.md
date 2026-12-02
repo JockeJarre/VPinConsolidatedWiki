@@ -67,6 +67,4 @@ Toggle stereo during play with **F10** ('Select Stereo Mode', remappable in the 
 - [VPX View Setup](VPX%20View%20Setup.md) — Camera configuration affects stereo
 - [Pincab Setup](Pincab%20Setup.md) — 3D TV in cabinet context
 - [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md) — Lighting interacts with stereo
-
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

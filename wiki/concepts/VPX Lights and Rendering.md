@@ -86,6 +86,4 @@ New system for scalable, VR-compatible reflections:
 - [VPX Scripting](VPX%20Scripting.md) — Script access to light properties
 - [VPX Stereo 3D](VPX%20Stereo%203D.md) — 3D rendering interacts with lighting
 - [VPX View Setup](VPX%20View%20Setup.md) — Camera affects light appearance
-
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

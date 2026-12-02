@@ -6,6 +6,10 @@ Visual Pinball X (VPX) is a feature-rich pinball table simulator and editor for 
 
 VPX is the core of the virtual pinball ecosystem. Tables are authored in the VPX editor using VBScript for game logic, then played in the VPX player which handles physics, rendering, and input. VPX integrates with [B2S Backglass Server](B2S%20Backglass%20Server.md) for [backglass](../concepts/Backglass.md) display, PinMAME for ROM emulation, and the [DirectOutput Framework](DirectOutput%20Framework.md) for physical feedback.
 
+## Version Lines: 10.8 vs 10.9
+
+10.9 is a full engine overhaul (BGFX renderer, rebuilt physics, OpenXR-only VR, built-in frontend, in-game sensor UI), renumbered from the 10.8.1 dev stream on 2026-11-20. The consolidated per-version breakdown lives on [VPX 10.9 Overhaul](../concepts/VPX%2010.9%20Overhaul.md); version-specific details are marked 10.8/10.9 on the concept pages.
+
 ## Build Flavors
 
 ### BGFX (Current — 10.9.0+)

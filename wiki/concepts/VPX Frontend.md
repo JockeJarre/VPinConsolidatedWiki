@@ -118,3 +118,4 @@ The frontend starts when no command is given; `-LiveEdit` starts the live editor
 - [VPinFE](../projects/VPinFE.md) — the standalone cross-platform frontend
 - [Backglass](Backglass.md) · [Screen Configuration](Screen%20Configuration.md) — multi-display layout
 - [VPX VR Setup](VPX%20VR%20Setup.md) — the XR frontend presentation
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

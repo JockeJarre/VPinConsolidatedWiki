@@ -171,5 +171,4 @@ From [raw/VPX/repo/docs/Changelog_Scripts.txt](https://github.com/vpinball/vpinb
 - [DMD](DMD.md) — DMD scripting interface
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) — Plunger script properties
 - [B2S Backglass Server](../projects/B2S%20Backglass%20Server.md) — COM interface from scripts
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

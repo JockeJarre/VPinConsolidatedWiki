@@ -79,6 +79,4 @@ Adjustable via POV settings. Tonemapper options:
 - [VPX Stereo 3D](VPX%20Stereo%203D.md) — 3D rendering modes
 - [VPX VR Setup](VPX%20VR%20Setup.md) — Headset view model
 - [VPX Latency](VPX%20Latency.md) — Rendering latency considerations
-
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split

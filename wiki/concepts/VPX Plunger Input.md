@@ -60,6 +60,4 @@ Methods: `Pullback()`, `Fire()`, `CreateBall()`
 - [Pinscape Controller](../projects/Pinscape%20Controller.md) — Common plunger-capable cabinet controller
 - [Pinscape Pico](Pinscape%20Pico.md) — Pico mapping guidance
 - [VPX Frontend](VPX%20Frontend.md) — Launch ball button in the frontend wheel
-
-
-
+- [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split
