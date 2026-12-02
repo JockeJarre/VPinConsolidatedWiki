@@ -19,7 +19,7 @@ Visual Pinball X 10.9 is the BGFX-based overhaul of the engine: new renderer, re
 
 ## Rendering (BGFX)
 
-The 10.9 flagship flavor is BGFX: multithreaded engine, HDR display support, real stereo rendering, and additional output windows ([raw/VPX docs](https://github.com/vpinball/vpinball/tree/master/docs)) — details on [VPX Lights and Rendering](Lights%20and%20Rendering.md), [VPX Stereo 3D](VPX%20Stereo%203D.md), [VPX Latency](VPX%20Latency.md).
+The 10.9 flagship flavor is BGFX: multithreaded engine, HDR display support, real stereo rendering, and additional output windows ([raw/VPX docs](https://github.com/vpinball/vpinball/tree/master/docs)) — details on [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md), [VPX Stereo 3D](VPX%20Stereo%203D.md), [VPX Latency](VPX%20Latency.md).
 
 - Balls are **analytically raytraced per pixel** (exact silhouette/shading, no mesh facets) with raytraced true motion blur in BGFX (not in VR/headtracking); balls reflect nearby lights per bulb size/distance — 10.9.0+ ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - **Ball latency compensation is automatic** (rendered at the predicted display position, no user setting) as of the 10.9.0 docs ([raw/VPX/repo/docs/Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md))
@@ -59,6 +59,6 @@ Under **all** profiles, gate wire/plate and spinner plate are pushed by ball con
 
 ## See Also
 - [Visual Pinball X](../projects/Visual%20Pinball%20X.md) — project page, incl. the chronological late-2026 change log
-- [VPX VR Setup](VPX%20VR%20Setup.md) · [VPX Frontend](VPX%20Frontend.md) · [VPX Latency](VPX%20Latency.md) · [VPX Lights and Rendering](Lights%20and%20Rendering.md)
+- [VPX VR Setup](VPX%20VR%20Setup.md) · [VPX Frontend](VPX%20Frontend.md) · [VPX Latency](VPX%20Latency.md) · [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md)
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) · [VPX Accelerometer Input](VPX%20Accelerometer%20Input.md) · [VPX File Layout](VPX%20File%20Layout.md) · [VPX Standalone](VPX%20Standalone.md) · [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md)
 - [VPX Scripting](VPX%20Scripting.md) — 10.9 scripting/API changes
