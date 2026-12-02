@@ -47,7 +47,7 @@ Under **all** profiles, gate wire/plate and spinner plate are pushed by ball con
 - **Built-in mini frontend**: starting VPX with no arguments opens the table wheel / media / filters / jukebox frontend ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), added upstream 2026-11-24) — see [VPX Frontend](VPX%20Frontend.md)
 - **In-game sensor dialogs** (InGameUI, default `F12`) configure plunger and accelerometer/nuke sensors with immediate apply; the pre-10.9 editor-Keys workflow is historic — see [VPX Plunger Input](VPX%20Plunger%20Input.md), [VPX Accelerometer Input](VPX%20Accelerometer%20Input.md)
 - LiveUI: the legacy fly-over camera mode was **removed in 10.9.0**, replaced by the LiveUI fly camera ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
-- LiveUI **Audit & Fix** re-encodes table assets (built-in optimizer; vpxtool `optimize` stays the 10.8-compatible community path) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Table-Fixes.md](https://github.com/dekay/vpinball-wiki/wiki/Table-Fixes))
+- LiveUI **Audit & Fix** re-encodes table assets (built-in optimizer; vpxtool `optimize` stays the 10.8-compatible community path) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Troubleshooting,-Table-Fixes-&-Performance-Optimizations.md](https://github.com/dekay/vpinball-wiki/wiki/Troubleshooting,-Table-Fixes-&-Performance-Optimizations))
 
 ## Formats & Stack Changes in the 10.9 Stream
 
