@@ -155,7 +155,7 @@ $DIRECTIVES
 
 Do this:
 1. For each raw/ collection whose upstream moved, identify the changed upstream files: inside each git clone under raw/ (e.g. raw/VPX/repo, raw/DOF/repo, raw/B2S/b2s-backglass.wiki, raw/ExternalWikis/*/repo) use 'git -C <clone> log --name-status --since=\"14 days ago\"' and 'git -C <clone> diff HEAD~5 --name-only' to list recent upstream changes; for raw/PUP/site and raw/pinscape-build-guide/markdown diff content against the wiki source pages.
-2. Re-ingest only the changed/affected material: update the matching wiki/sources/ page, the relevant wiki/projects/ and wiki/concepts/ pages, and wiki/index.md. Respect the source-priority tiers and the raw-citation link rules in AGENTS.md. Do not create redundant pages; merge into existing pages when they exist.
+2. Re-ingest only the changed/affected material: update the matching wiki/sources/ page, the relevant wiki/projects/ and wiki/concepts/ pages, and wiki/index.md. Respect the source-priority tiers and the raw-citation link rules in AGENTS.md. Do not create redundant pages; merge into existing pages when they exist. Embed each image/diagram exactly once (its canonical page); every other page links to the owning page instead of re-embedding the asset (grep the asset name across wiki/*.md before adding an image).
 3. Append one 'ingest' entry (and 'update' entries if significant) to wiki/log.md per the log format.
 4. Append-only rule: never edit past log.md entries.
 5. Verify every link you added: spaces encoded as %20 in targets, never in labels; citations point to upstream URLs, never local raw/ paths.
