@@ -30,7 +30,7 @@ The ini names are `ProfileX` in the `[Alpha]` / `[DMD]` sections of `VPinballX.i
 
 ## Virtual DMD Implementations
 
-![FlexDMD architecture — DMD rendering pipeline in the VPX ecosystem](https://raw.githubusercontent.com/vbousquet/flexdmd/master/docs/media/architecture.svg)
+The DMD rendering-pipeline diagram lives on the [FlexDMD](../projects/FlexDMD.md) page.
 
 ### B2S-DMD
 [B2S Backglass Server](../projects/B2S%20Backglass%20Server.md) provides a dedicated DMD window that can be positioned and resized independently. It displays DMD content from:

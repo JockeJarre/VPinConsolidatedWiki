@@ -33,7 +33,7 @@ Virtual DMD output for monitor users is also included, with a pixel-shader rende
 
 ## Architecture: RenderGraph
 
-![FlexDMD/DMD Extensions architecture in the VPX ecosystem](https://raw.githubusercontent.com/vbousquet/flexdmd/master/docs/media/architecture.svg)
+The ecosystem diagram (where FlexDMD and DMD Extensions sit between game, plugins, and displays) is on the [FlexDMD](FlexDMD.md) page.
 
 The core library (`LibDmd`) routes frames through a `RenderGraph`. Each graph has one source and one or more destinations. The graph inspects the source/destination interface pair and selects the most efficient frame conversion.
 

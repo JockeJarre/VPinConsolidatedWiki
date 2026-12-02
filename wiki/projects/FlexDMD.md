@@ -10,8 +10,6 @@ FlexDMD is an in-process COM DMD renderer for Visual Pinball X and pinball front
 
 FlexDMD is registered as a COM server (`FlexDMD.FlexDMD`) and loaded in-process from VBScript table scripts. It renders dot-matrix content via [DMD Extensions](DMD%20Extensions.md) (`DmdDevice.dll` / `DmdDevice64.dll`), which handle output to virtual DMDs, real hardware DMDs, and network targets.
 
-![FlexDMD Architecture — where FlexDMD sits in the Visual Pinball ecosystem](https://raw.githubusercontent.com/vbousquet/flexdmd/master/docs/media/architecture.svg)
-
 Key files installed:
 
 | File | Purpose |
