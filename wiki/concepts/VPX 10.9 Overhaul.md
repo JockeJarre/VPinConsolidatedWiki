@@ -52,7 +52,7 @@ Under **all** profiles, gate wire/plate and spinner plate are pushed by ball con
 ## Formats & Stack Changes in the 10.9 Stream
 
 - **VPZ** table pack format (folder/`.vpz` zip of JSON + untouched assets) — see [VPX File Layout](VPX%20File%20Layout.md)
-- **ScoreView → Nixie** plugin (`.nix` layouts) — see [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md); **B2SLegacy removed** (use [B2S Backglass Server](../projects/B2S%20Backglass%20Server.md))
+- **ScoreView → Nixie** plugin (`.nix` layouts) — see [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md); **B2S plugin enabled by default as backglass renderer** (10.8.1-era `[Plugin.B2SLegacy]` key not in the 10.9 plugin set)
 - **Opus audio** (`Ogg Opus`, libopusfile) for table sounds/music
 - **System scripts 3.62**: `spike1.vbs` (Stern Spike 1), `tecnoplay.vbs`, `wpc_ph.vbs`, `p2k.vbs`, `pinheck.vbs`, `playbar.vbs`; hardcoded F4/F5/F6/F12 VPinMAME keys removed — display lock/size, dips and volume moved to in-game table options ([raw/VPX/repo/docs/Changelog_Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog_Scripts.txt))
 - **Standalone player for all platforms including Windows** (libwinevbs avoids VBScript scanning stutters); mobile apps published (iOS 26+, Android 13+, Quest sideload) — see [VPX Standalone](VPX%20Standalone.md) ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md), upstream 2026-11-27)

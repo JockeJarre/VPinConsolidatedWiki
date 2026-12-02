@@ -59,7 +59,7 @@ Upstream docs moved substantially since the April 2026 ingest ([Changelog.txt](h
 
 - **VPZ table pack format** — open zip/folder pack of JSON + scene assets, an editable alternative to the binary `.vpx` OLE container; preliminary, not production-ready ([raw/VPX/repo/docs/VPZ File Format.md](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md)); core tables converted to VPZ packs
 - **ScoreView plugin renamed to Nixie**; per-table layout files are now `.nix` with target-display sections ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md))
-- **B2SLegacy plugin removed** from the plugin set, superseded by B2S
+- **B2S plugin enabled by default as the backglass renderer**; the included-plugin list names it 'B2S — a newer B2S renderer which supports light fading, better mech animation' ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)); the 10.8.1-era `[Plugin.B2SLegacy]` ini key (dekay) is not in the 10.9 plugin set ([raw/ExternalWikis/dekay-vpinball-wiki/repo/AddressableLED.md](https://github.com/dekay/vpinball-wiki/wiki/AddressableLED))
 - **Opus audio**: `.opus` (Ogg Opus, libopusfile) supported for table sounds and music
 - **Hardcoded VPinMAME keys removed from system scripts**: F4 (lock display), F5 (double size), F6 (dips), F12 (volume) become in-game UI table options (VPinMAME COM controller only)
 - **New system scripts 3.62**: `spike1.vbs` (Stern Spike 1), `tecnoplay.vbs`, `wpc_ph.vbs`, `p2k.vbs`, `pinheck.vbs`, `playbar.vbs`; core.vbs `cvpmTimer` queue/ownership fixes
