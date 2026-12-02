@@ -89,7 +89,7 @@ From the official layout doc ([raw/VPX/repo/docs/FileLayout.md](https://github.c
 - **`autosave/`** stores Windows-editor autosaves of the table
 - **`user/VPReg.ini`** is the script-saved-values store; a legacy `VPReg.stg` is still read if present
 - The `.info` metadata file's VPX section counts plays as **`RunCount`** (older docs called it `StartCount`), alongside `Version`, `LastRun`, and cumulative `RunTime` — these statistics drive the frontend's 'last played' / 'play count' sorts
-- **Setting profiles**: if a profile name is set (`Global/ProfileName`), `<table name><profile>.ini` — then `<folder name><profile>.ini` — takes priority over the default table override file
+- **Setting profiles**: if a profile name is set (`Global/ProfileName`), `<table name><profile>.ini` — then `<folder name><profile>.ini` — takes priority over the default table override file. The community layout page documents the multi-device use case (2026-12-01): a table collection on a NAS serving several devices (pincab, laptop, mobile) gives each device its own `ProfileName` in `VPinballX.ini`, so each device's per-table override — e.g. `AC-DC LUCI Premium VR (Stern 2013) v1.1.3MyLaptop.ini` for `ProfileName = MyLaptop` — is ignored by the others; `ProfileName` is **not exposed in the LiveUI** and must be hand-edited in `VPinballX.ini` ([raw/ExternalWikis/dekay-vpinball-wiki/repo/File-Layout.md](https://github.com/dekay/vpinball-wiki/wiki/File-Layout), §Profiles; feature reference: [vpinball PR #4000](https://github.com/vpinball/vpinball/pull/4000))
 - Global and table override ini files can also be specified on the command line (`-Ini`, `-TableIni`) — see [Visual Pinball X](../projects/Visual%20Pinball%20X.md)
 
 ## Legacy Global Layout (Baller Era)
