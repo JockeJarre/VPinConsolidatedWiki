@@ -62,3 +62,4 @@ Under **all** profiles, gate wire/plate and spinner plate are pushed by ball con
 - [VPX VR Setup](VPX%20VR%20Setup.md) · [VPX Frontend](VPX%20Frontend.md) · [VPX Latency](VPX%20Latency.md) · [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md)
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) · [VPX Accelerometer Input](VPX%20Accelerometer%20Input.md) · [VPX File Layout](VPX%20File%20Layout.md) · [VPX Standalone](VPX%20Standalone.md) · [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md)
 - [VPX Scripting](VPX%20Scripting.md) — 10.9 scripting/API changes
+- [VPX Quest Setup](VPX%20Quest%20Setup.md) — Native Meta Quest (Quest 3): sideload, table transfer, controller/haptics, passthrough

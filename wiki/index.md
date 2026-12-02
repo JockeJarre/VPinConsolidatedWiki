@@ -48,6 +48,7 @@ Catalog of all pages in this wiki.
 - [VPX Plunger Input](concepts/VPX%20Plunger%20Input.md) — Position vs velocity-based plunger input for cabinet controllers
 - [VPX View Setup](concepts/VPX%20View%20Setup.md) — VPX camera/projection modes (Perspective vs Window Projection)
 - [VPX VR Setup](concepts/VPX%20VR%20Setup.md) — Operational VR configuration: OpenXR space references, PlayerVR positioning, AR passthrough, VR rooms, OpenComposite, ASW
+- [VPX Quest Setup](concepts/VPX%20Quest%20Setup.md) — Native Meta Quest (Quest 3): sideload install, web-server table transfer, controller/haptics, Force VR Rendering, native passthrough
 
 ### VPX platforms and operation
 

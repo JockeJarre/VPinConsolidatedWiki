@@ -73,3 +73,4 @@ Nixie is one of the displays a [PuP Pack](PuP%20Packs.md) can render onto in sta
 - [Altcolor](Altcolor.md) — coloring the DMD content itself
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)
 - [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) — consolidated 10.8/10.9 split
+- [VPX Quest Setup](VPX%20Quest%20Setup.md) — Native Meta Quest (Quest 3): sideload, table transfer, controller/haptics, passthrough

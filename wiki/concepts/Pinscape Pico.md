@@ -83,3 +83,4 @@ A community docking station for an Android tablet: a plain Raspberry Pi Pico run
 - [Open Pinball Device](Open%20Pinball%20Device.md) — the standard interface
 - [DOF Output Controllers](DOF%20Output%20Controllers.md) — per-device ini numbering
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)
+- [VPX Quest Setup](VPX%20Quest%20Setup.md) — Native Meta Quest (Quest 3): sideload, table transfer, controller/haptics, passthrough
