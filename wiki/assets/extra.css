@@ -1,0 +1,19 @@
+/* Image visibility in both palettes.
+   Many diagrams in this wiki (e.g. the FlexDMD architecture SVG) are dark
+   ink on transparent backgrounds: invisible on the dark "slate" scheme.
+   Render content images on a white card and stop Material from dimming
+   images to 80% opacity in dark mode. */
+
+body[data-md-color-scheme="slate"] img {
+  opacity: 1;
+}
+
+.md-content__inner img {
+  background: #ffffff;
+  padding: 0.75em;
+  border-radius: 0.25em;
+}
+
+body[data-md-color-scheme="slate"] .md-content__inner img {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+}

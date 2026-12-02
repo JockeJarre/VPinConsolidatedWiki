@@ -65,6 +65,7 @@ def main():
                 {"scheme": "slate", "primary": "indigo", "toggle": {"icon": "material/weather-sunny", "name": "Switch to light mode"}},
             ],
         },
+        "extra_css": ["assets/extra.css"],
         "plugins": [{"search": {}}],
         "markdown_extensions": [
             "admonition",
