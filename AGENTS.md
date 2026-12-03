@@ -37,7 +37,7 @@ VPXwiki/
 └── wiki/                   ← LLM-written and LLM-maintained.
     ├── _schema.md              Legacy schema reference (superseded by this file)
     ├── index.md                Catalog of all pages — always keep current
-    ├── log.md                  Append-only operation log — always append, never edit
+    ├── log.md                  Newest-first operation log — prepend new entries, never edit past ones
     ├── overview.md             High-level ecosystem synthesis
     │
     ├── projects/               Deep-dive pages per project
@@ -162,7 +162,7 @@ Upstream URL mapping per collection (verified against `update-raw.ps1`; branch i
 | `raw/VPinballX-Starter/repo/<path>` | `https://github.com/JockeJarre/VPinballX.starter/blob/main/<path>` (repo root → `…/JockeJarre/VPinballX.starter/tree/main`; commit `sha` → `…/commit/<sha>`) |
 | `raw/vpxtool/README.md` | `https://github.com/francisdb/vpxtool/blob/main/README.md` |
 
-- **log.md exemption:** historical `log.md` entries keep their original local `raw/` links as-is (append-only rule). Lint checks and link conversion skip `log.md`.
+- **log.md exemption:** historical `log.md` entries keep their original local `raw/` links as-is (entries are immutable). Lint checks and link conversion skip `log.md`.
 
 ### Page Structure
 
@@ -212,7 +212,7 @@ Every wiki page must follow this structure:
 | `query`   | After answering a question from wiki content |
 | `lint`    | After a link/consistency scan |
 
-- **Append-only** — never edit or delete past entries.
+- **Newest-first**: prepend new entries directly below the intro (above all existing entries). Past entries are immutable — never edit or delete them.
 
 ---
 
@@ -224,20 +224,20 @@ Every wiki page must follow this structure:
 2. Create or update the matching summary in `wiki/sources/`.
 3. Create or update relevant `wiki/projects/` and `wiki/concepts/` pages.
 4. Update `wiki/index.md`.
-5. Append an `ingest` entry to `wiki/log.md`.
+5. Prepend an `ingest` entry at the top of `wiki/log.md`'s entry list.
 
 ### Query (answering a question)
 
 1. Read `wiki/index.md` to identify relevant pages.
 2. Read those pages and synthesize an answer.
 3. If the answer is valuable and reusable, file it as a new concept or project page.
-4. Append a `query` entry to `wiki/log.md`.
+4. Prepend a `query` entry at the top of `wiki/log.md`'s entry list.
 
 ### Lint (validation pass)
 
 1. Scan for: broken links, orphan pages, missing cross-references, contradictions, stale info.
 2. Check every markdown link: path must have spaces URL-encoded (`%20`); link text must **not** contain `%20`.
 3. Fix issues in-place.
-4. Append a `lint` entry to `wiki/log.md` summarizing what was found and fixed.
+4. Prepend a `lint` entry at the top of `wiki/log.md`'s entry list summarizing what was found and fixed.
 
 
