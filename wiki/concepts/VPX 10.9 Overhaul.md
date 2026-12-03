@@ -32,15 +32,36 @@ Tables gained a per-part-group **'Physics Profile'** option: existing tables kee
 - Gates model the **actual moving wire/plate** (trigger-zone collider over the sweep between angle limits, ball-tracked contact solving) instead of static line segments
 - **Ramp side walls are exact sloped quads** (fixes ball escapes through dead zones on steep ramps and phantom hits under raised parts)
 - Trigger/kicker volume edges no longer nudge the ball on Hit/Unhit; gate/spinner zones honor actual ball sizes; non-legacy kickers capture slow balls on raised surfaces; friction uncapped at 1; glass collider honors authored elasticity; side walls under a sloped glass fixed; ramp-entrance duplicate collision and very-low-'Mech Strength' plunger release fixed (upstream 2026-11-20)
-- **Flipper tuning changes**: published 10.8 flipper mass/strength values assume rod-modeled inertia; under 10.9 inertia follows the flipper **shape**, so keeping the 10.8 swing means scaling Strength by `3 * I_shape / r^2` ([raw/VPX/repo/docs/PhysicValues.txt](https://github.com/vpinball/vpinball/blob/master/docs/PhysicValues.txt), upstream 2026-11-27)
+- **Flipper tuning changes**: published 10.8 flipper mass/strength values assume rod-modeled inertia; under 10.9 inertia follows the flipper **shape**. With `k = 3 * I_shape / r²` (≈0.90 for the default flipper), **Mass / k** keeps both the 10.8 swing and ball response, **Strength * k** only the 10.8 swing; the conversion wizard applies Mass / k by default ([raw/VPX/repo/docs/PhysicValues.txt](https://github.com/vpinball/vpinball/blob/master/docs/PhysicValues.txt), upstream 2026-11-27, guidance rewritten with the wizard upstream 2026-12-02)
 - The former 'Global Difficulty Level' is now the table Physics page's **Game Difficulty** (0–100%, player-overridable)
 
+### 10.9 Profile Finalization Wave (upstream 2026-12-01/02)
+
+- Gates: a wire/plate pushed against its **angle limit** now stops the ball (wedges under it / slight rebound with the gate's own elasticity/friction/scatter) instead of letting it pass; **bracket side plates** of visible gates collide in place of the thin axis-end posts (invisible gates get no bracket collider); high-mounted gates/spinners let balls pass below them; script-set `Gate.TwoWay` also opens/closes the closed side of a one-way gate ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), [raw/VPX/repo/docs/Script API Reference.md](https://github.com/vpinball/vpinball/blob/master/docs/Script%20API%20Reference.md))
+- **Ball vs ball collisions**: restitution 0.9 (was 0.8, hardened steel), friction added (spin exchange), overlap correction split by mass, stacked balls no longer jitter at high table gravity
+- The **resting-ball spin-damping heuristic is disabled** — contact friction bleeds resting spin (a pinned ball keeps spinning ~10× longer; spinning balls can roll off posts/scoop edges)
+- Flipper contact fixes: full flipper friction for sliding/cradled balls, support for balls on swinging flippers and flippers held on their stops; `Flipper.Mass` set by script survives physics updates (previously reverted to the editor value on e.g. OverridePhysics)
+- Contact mass handling fixed (non-default-mass balls rest/roll like default ones); a fast ball slightly inside a wall corner / ramp edge is now hit; non-legacy **kicker capture** on raised surfaces uses surface height + ball radius × HitAccuracy
+- Fix for a **game freeze due to a flipper precision issue** (all profiles); OpenGL stereo SMAA support (deprecated GL build)
+
 Under **all** profiles, gate wire/plate and spinner plate are pushed by ball contact (upstream 2026-11-20) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
+
+### Physics-Profile Conversion Wizard (upstream 2026-12-01/02)
+
+Changing a table from 10.8 to 10.9 in the Win32 or Live editor opens a **step-by-step conversion wizard** — a single undo step, nothing applied before 'Apply' (not available while inspecting a running table in the Live editor): Introduction → **Flippers** (Keep the 10.8 flipper (default): Mass / k; Keep the 10.8 swing only: Strength * k; Use the 10.9 flipper as is) → **Rubbers** (optionally restore 10.8 collision friction of elastic rubbers by dividing friction by (1 + elasticity)) → **Manual checks** (parts/script lines to review: gates, spinners, kickers, script writes to Flipper.Mass/Strength, Gate.TwoWay, Kicker.HitAccuracy, nFozzy/Roth physics routines) → **Review/Apply**, followed by a re-test checklist with a copyable report. Flippers using a global physics set (Override Physics) are not converted (values live in application settings). Changing back from 10.9 to 10.8 only warns about elements to re-tweak. The upgrade guide gained a dedicated **§Physics profile** section with the full 10.8→10.9 behavior-change list, the flipper-inertia k table, the rubber-friction speed tables and the re-test checklist ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md)).
 
 ## VR: OpenXR Only
 
 - OpenVR support of the OpenGL build is **removed in 10.9.0**; VR is OpenXR in BGFX ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md), upstream 2026-11-27)
 - Space references simplified to **2 spaces** (Room + Playfield) — full model on [VPX VR Setup](VPX%20VR%20Setup.md)
+- The in-game UI is fully supported in VR on a **panel fixed in space**, operated by pointing/clicking with the controllers; while the interactive panel is shown, the view-positioning actions retarget to the panel (Align VR view, view-move keys, controller-positioning at 16:9 ratio) — details on [VPX VR Setup](VPX%20VR%20Setup.md) ([raw/VPX/repo/docs/VR.md](https://github.com/vpinball/vpinball/blob/master/docs/VR.md), upstream 2026-12-01)
+
+## Input Reworks in 10.9
+
+- On Windows the keyboard is read through **raw input** (lower latency); the **'Raw Keyboard Input'** setting disables it if input-remapping tools (e.g. AutoHotkey) misbehave ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-01)
+- The 'disable Escape key' option is gone: Escape is a regular remappable action, **Exit Game** (exits the table directly, or goes back in the UI/frontend)
+- **Touch controls reworked**: 13 labelled touch areas (new: Extra Ball and Lockbar; magna saves moved below the flippers, nudge areas moved); zone names shown for a few seconds on first table start, overlay toggleable from the in-game menu and the input settings — see [VPX Standalone](VPX%20Standalone.md)
+- **Meta Quest** is listed in the 10.9.0 platform list of the standalone player — see [VPX Quest Setup](VPX%20Quest%20Setup.md) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-01)
 
 ## In-Game UI
 

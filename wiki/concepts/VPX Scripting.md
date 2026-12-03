@@ -52,6 +52,9 @@ Methods: `Kick(angle, speed, inclination)`, `CreateBall()`, `DestroyBall(ballId)
 ### Trigger
 Position, `Radius`, `TriggerShape`, `Surface`, `HitHeight`
 
+### Gate
+`Damping`, `Elasticity`, `Friction`, `Scatter`, `Visible`, `ShowBracket`, `CurrentAngle` (read-only), `GravityFactor`, `TwoWay`. Under the **10.9 physics profile** `Gate.TwoWay` set at runtime also opens/closes the closed side of a one-way gate (10.8: it only changed the Hit-event side); `Gate.Collidable` and `Gate.Move` apply to it ([raw/VPX/repo/docs/Script API Reference.md](https://github.com/vpinball/vpinball/blob/master/docs/Script%20API%20Reference.md), upstream 2026-12-02) — see [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md)
+
 ## Key Events
 
 | Event | Description |
