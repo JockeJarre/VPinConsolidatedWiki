@@ -1,6 +1,6 @@
 # VPX Frontend
 
-The **mini frontend** is the lightweight table wheel VPX starts by default (no command-line arguments), running inside the player as a session on an empty table. It scans table folders, presents tables with their media, launches them, and is themed through aspect-ratio layout images.
+The **mini frontend** is the lightweight table wheel VPX starts by default (no command-line arguments), running inside the player as a session on an empty table. It scans table folders, presents tables with their media, launches them, and is themed through YAML layout files (draw sequences) with per-aspect-ratio variants.
 
 > Source: Primary — the official frontend doc ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), added upstream 2026-11-24, VPX 10.9.0 Beta). For the standalone third-party frontend see [VPinFE](../projects/VPinFE.md); for the PinUp media frontend see [PinUp Player](../projects/PinUp%20Player.md).
 
@@ -22,16 +22,18 @@ A private scan cache, `table-catalog.cache` in the preferences folder, keeps lar
 
 ## Media
 
-Each `medias` slot accepts a still image (`.png`, `.jpg`, `.webp`, …), an animated image (`.apng`, or a `.png` carrying APNG chunks), or a video (`.mp4`, `.mkv`, `.webm`, `.avi`, `.mov`, `.mpg`, `.mpeg`, `.m4v`, `.f4v`, `.wmv`, `.flv`). Videos and animated images are decoded by the shared media service (FFmpeg runtime libraries, lazily loaded on Windows) and loop **muted**:
+Media types are **open-ended**: every `(Type) name.ext` file found in a `medias` folder defines a media slot, looked up **case-insensitively**; frontends may add their own custom types ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-12-03). Types whose names begin with `Audio` are sound media, all other types use image or video files.
 
-- `(Wheel) table.mp4` animates the wheel cell, `(Backglass)` video plays in the preview pane and on the cabinet backglass window, etc.
+Each non-audio `medias` slot accepts a still image (`.png`, `.jpg`, `.webp`, …), an animated image (`.apng`, or a `.png` carrying APNG chunks), or a video (`.mp4`, `.mkv`, `.webm`, `.avi`, `.mov`, `.mpg`, `.mpeg`, `.m4v`, `.f4v`, `.wmv`, `.flv`). Videos and animated images are decoded by the shared media service (FFmpeg runtime libraries, lazily loaded on Windows) and loop **muted**:
+
+- `(Wheel) table.mp4` animates the wheel cell, `(Backglass)` video plays in the preview pane and on the cabinet backglass window, a `(ScoreView)` video plays on the cabinet's score view window, etc.
 - When a media type has both a still and an animated file, the animated one wins
 - Decoding starts when media becomes visible and pauses when it scrolls out of view; unused sessions are closed
 - Media naming conventions (`(Playfield)`, `(Backglass)`, `(Topper)`, `(GameInfo)`) are part of the file layout — see [VPX File Layout](VPX%20File%20Layout.md)
 
 ### Audio Media
 
-The `(Audio)` and `(AudioLaunch)` slots accept an **audio file** (`.mp3`, `.ogg`, `.opus`, `.wav`, `.flac`), played on the **backglass sound device** at the backglass volume scaled by `Frontend.TableAudioVolume` ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-11-29):
+Any type beginning with `Audio` — conventionally the `(Audio)` and `(AudioLaunch)` slots — accepts an **audio file** (`.mp3`, `.ogg`, `.opus`, `.wav`, `.flac`), played on the **backglass sound device** at the backglass volume scaled by `Frontend.TableAudioVolume` ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-11-29):
 
 - With `Frontend.TableAudio` (default enabled), the selected table's `(Audio)` media **loops** once the selection has been still for a moment; it stops when the selection changes, while a menu is open, and when a table is launched
 - With `Frontend.LaunchAudio` (default enabled), the `(AudioLaunch)` media plays **once** when a table is launched
@@ -78,12 +80,23 @@ Layout is chosen from `Player.BGSet` and the display ([raw/VPX/repo/docs/Fronten
 
 ## Themes
 
-A theme is a folder of media files named after the aspect ratio they target (`layout-21x9.webp`, `layout-9x16.webp`, …); files without a suffix act as a universal fallback.
+A theme is a folder holding a **`layout.yaml` description file** (with per-aspect-ratio variants such as `layout-21x9.yaml`, `layout-9x16.yaml`) plus the media and font files it references ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), reworked upstream 2026-12-03: the layouts became **YAML draw sequences**).
 
-- `layout-AR.<img>` (required): a **color-keyed still image** map; each colored shape becomes a zone — green = playfield preview, blue = backglass preview, cyan = instruction card, yellow = table-information pane, red = wheel lower/upper bounds (scanned column by column, missing columns interpolated), magenta/white = reserved. Zone colors are RGB-cube vertices, so they survive lossy formats; transparent pixels and other colors are ignored, and absent zones hide that UI part
-- `underlay-AR.<img|video>` draws under the media and UI, `overlay-AR.<img|video>` over everything, `wheel-empty-AR.<img|video>` is the placeholder for tables with no wheel/playfield media (table name overlaid)
-- Underlay/overlay/wheel-empty accept the same still formats plus animated media, looping like table media
-- With several aspect-ratio variants, the closest one at least as wide as the display is used (widest available if none fits); images are fit to display height and centered, cropping the sides
+Elements are listed **in draw order** (later elements on top) and positioned on a normalized design canvas: coordinates are fractions of the canvas with a top-left origin, the canvas aspect ratio is the one encoded in the file-name suffix (the exact display aspect for the unsuffixed `layout.yaml` fallback), and the canvas is fit on the display height and center-cropped on width.
+
+| Element | Purpose | Key fields |
+|---|---|---|
+| `media` | Still/animated image or video drawn in its rectangle, keeping the media aspect (letterboxed, centered) | `rect` `[x, y, w, h]`; `source` `theme-file:filename` or `table-type:typename` (any catalog media type — `Playfield`, `Backglass`, `ScoreView`, `GameHelp`, `Wheel`, or a custom type; playfield media falls back to the backglass); `rotation` degrees or `auto` (turns landscape playfield media 90° in a portrait rectangle); `start-trigger`/`stop-trigger` out of `show`, `none`, `nav-left`, `nav-right`, `nav-cat-left`, `nav-cat-right` (animated media restart on a start trigger and freeze while hidden; default `show`/`none`) |
+| `text` | Markdown text with `{placeholder}` substitution of table info | `rect`, `markdown`; `font` (theme `.ttf`/`.otf`, `builtin:regular`/`builtin:bold`, size as a fraction of canvas height); `color`, `background` (plain RGBA rectangle), `padding`; role style overrides `emphasis`, `strong`, `h1`–`h3`, `link` (`file`, `scale`, `color`, `separator`, `underline`) |
+| `wheel` | The table wheel: unframed media cells sliding along a band | `rect`; `band` = `[x, y1, y2]` control points (bottom-left origin, y up) giving each cell's lower/upper edges, linearly interpolated — seven cells span the band, so a curved band raises the centered cell |
+| `list` | Vertical scrolling list of table titles, selection highlighted, rows clickable | `rect`, `font` |
+
+- Text placeholders: `{title}`, `{manufacturer}`, `{year}`, `{authors}`, `{playcount}`, `{runtime}`, `{last-played}`, `{rating}`, `{table-filename}`; **conditional blocks** `{#year} ({year}){/year}` emit their content only when the value exists (nestable; `year`/`playcount`/`rating` count as empty when zero, `runtime` when no play time was recorded). Unknown plain placeholders are left unchanged, unknown conditional keys count as empty, no automatic punctuation/whitespace cleanup is done. Text always aligns top-left of its padded rectangle; backgrounds are plain rectangles (no rounding/border). Default role scales: emphasis/strong/link 1, H1/H2/H3 ≈20/13, 18/13, 15/13, H1/H2 separators on, H3 off, link underlines on
+- Media files accept the still formats plus animated media (`.mp4`, `.apng`, …), looping like table media
+- `wheel-empty-AR.<img|video>` remains the placeholder drawn for tables with no wheel media, with the table name overlaid
+- With several aspect-ratio variants, the closest one at least as wide as the display is used (widest available if none fits)
+
+- ⚠️ CONFLICT (upstream doc vs upstream changelog): the 10.9.0 feature bullet in [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt) still describes themable layouts as **color-keyed layout-map images** (aspect-ratio variant images plus optional under/overlay), while [raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md) documents the **YAML `layout.yaml` draw sequences** above — the observation is that the changelog feature list was not updated with the 2026-12-03 theme rework; the frontend doc is the specific, current description. The color-keyed image scheme it replaced (green playfield / blue backglass / cyan instruction card / yellow info pane / red wheel bounds zone map) is documented in the 2026-11-24/29 frontend docs ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-11-29)
 - Themes are discovered in the application `assets/frontend` folder (shipping the bundled `base` theme) and in every `Frontend.ThemeFolders` root; the active theme is `Frontend.Theme` (empty = first found), both managed from *Settings > Frontend Settings*. If no usable theme is found, a default layout matching the presentation is generated
 
 ## Settings Reference

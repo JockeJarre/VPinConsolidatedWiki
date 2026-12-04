@@ -50,6 +50,12 @@ Direct rendering of lights on ball surfaces. Controlled per-light:
 - `ShowReflectionOnBall` property
 - Lights set to "None" fading can still have reflections enabled separately
 
+### Glossy / Environment Reflections (10.9.0)
+
+- Glossy materials blur the environment reflection correctly across the whole roughness range (blending into the diffuse lighting for the roughest ones); the diffuse environment pre-computation is exact, so bright HDR suns no longer cause artifacts and tables load faster ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-03)
+- The environment edge term (rim) of glossy materials follows the **masking/shadowing of a rough surface (GGX/Smith)** — the same model is used for the point-light rims: rough materials (e.g. rubbers) get only a faint rim, smooth ones a strong one ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-03)
+- Balls reflect lights according to bulb size and distance, picking the brightest nearby lights (lights that are off are ignored) and no longer doubling inserts already reflected from the playfield ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+
 ### Reflection Probes (10.8+)
 New system for scalable, VR-compatible reflections:
 - Handle actual playfield geometry

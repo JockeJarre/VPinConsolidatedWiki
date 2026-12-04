@@ -24,7 +24,7 @@ Catalog of all pages in this wiki.
 
 ### Tables, displays, and rendering
 
-- [VPX 10.9 Overhaul](concepts/VPX%2010.9%20Overhaul.md) — Version lines 10.8 vs 10.9: BGFX renderer, Physics Profile 10.9 + conversion wizard, OpenXR-only VR, built-in frontend
+- [VPX 10.9 Overhaul](concepts/VPX%2010.9%20Overhaul.md) — Version lines 10.8 vs 10.9: BGFX renderer, Physics Profile 10.9 + conversion wizard + new-part defaults, OpenXR-only VR, built-in frontend
 - [Backglass](concepts/Backglass.md) — Digital backglass panels with lamp animations (.directb2s files)
 - [B2S Plugins](concepts/B2S%20Plugins.md) — B2S Backglass Server plugin architecture (DOF, PinUp Player)
 - [DMD](concepts/DMD.md) — Dot Matrix Display for scores, animations, and game information
@@ -53,8 +53,8 @@ Catalog of all pages in this wiki.
 ### VPX platforms and operation
 
 - [VPX Debugging](concepts/VPX%20Debugging.md) — First-line troubleshooting, bisecting regressions, logs, frame capture, crash reporting
-- [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, media (incl. audio slots), themes, settings, jukebox, XR
-- [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority
+- [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, open-ended media types (incl. audio), YAML layout themes, settings, jukebox, XR
+- [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority, `medias/` media-type conventions
 - [VPX Nixie Plugin](concepts/VPX%20Nixie%20Plugin.md) — Script-free DMD window with .nix layout files (formerly ScoreView)
 - [VPX Standalone](concepts/VPX%20Standalone.md) — Cross-platform VPX builds: Linux, macOS, iOS, Android, Batocera
 

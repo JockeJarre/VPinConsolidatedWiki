@@ -92,6 +92,21 @@ From the official layout doc ([raw/VPX/repo/docs/FileLayout.md](https://github.c
 - **Setting profiles**: if a profile name is set (`Global/ProfileName`), `<table name><profile>.ini` — then `<folder name><profile>.ini` — takes priority over the default table override file. The community layout page documents the multi-device use case (2026-12-01): a table collection on a NAS serving several devices (pincab, laptop, mobile) gives each device its own `ProfileName` in `VPinballX.ini`, so each device's per-table override — e.g. `AC-DC LUCI Premium VR (Stern 2013) v1.1.3MyLaptop.ini` for `ProfileName = MyLaptop` — is ignored by the others; `ProfileName` is **not exposed in the LiveUI** and must be hand-edited in `VPinballX.ini` ([raw/ExternalWikis/dekay-vpinball-wiki/repo/File-Layout.md](https://github.com/dekay/vpinball-wiki/wiki/File-Layout), §Profiles; feature reference: [vpinball PR #4000](https://github.com/vpinball/vpinball/pull/4000))
 - Global and table override ini files can also be specified on the command line (`-Ini`, `-TableIni`) — see [Visual Pinball X](../projects/Visual%20Pinball%20X.md)
 
+### Media Type Conventions (zero-install deployment)
+
+The official layout doc's zero-install deployment guidelines keep the `medias/` folder naming scheme `(Type) name.ext` but made the type set **open-ended**: any non-empty type name defines a media slot, looked up case-insensitively, and frontends may use additional custom types for their own purposes. Types beginning with `Audio` are treated as audio media; all other types use image or video files ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md), upstream 2026-12-03).
+
+Common type conventions listed by the doc:
+
+| Type | Use |
+|---|---|
+| `(Playfield)`, `(Backglass)`, `(ScoreView)`, `(Topper)`, `(Other)`, `(RealDMD)`, `(RealColorDMD)` | media for the corresponding display |
+| `(Wheel)`, `(GameHelp)`, `(GameInfo)`, `(Loading)` | wheel image, rule card, game flyer, loading video |
+| Types beginning with `Audio` — conventionally `(Audio)`, `(AudioLaunch)` | audio when showing / launching |
+
+- ⚠️ CONFLICT (list delta, observation only): the display-media list in [raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md) as of 2026-12-03 names `(ScoreView)` and no longer names `(DMD)` / `(FullDMD)`, which the 2026-11-27/28 revision of the same file listed among the display media types. The current list is presented as *common conventions* with open-ended custom types, so this is read as the list being rescoped (DMD media are handled through the DMD displays — see [DMD](DMD.md)), not as a feature removal ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md), both revisions)
+- A `.info` JSON sidecar distributed with the table acts as the frontend database (an `Info` field of static file/folder info plus a user/frontend `User` field), so a newly added table needs no extra frontend setup and several frontends (e.g. one for VR, one for desktop) can share the same data — see [VPX Frontend](VPX%20Frontend.md)
+
 ## Legacy Global Layout (Baller Era)
 
 Before 10.8.1, the ecosystem used one global folder tree — `Tables\`, `B2S Tables\`, `VPinMAME\roms\`, a shared config folder — typically owned by the **Baller** installer ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Windows.md](https://github.com/dekay/vpinball-wiki/wiki/Windows), Windows-Baller-Installer.md).
