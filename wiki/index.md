@@ -30,7 +30,7 @@ Catalog of all pages in this wiki.
 - [DMD](concepts/DMD.md) — Dot Matrix Display for scores, animations, and game information
 - [Altcolor](concepts/Altcolor.md) — DMD colorization formats: PAL, patched ROM, VNI, PAC, Serum
 - [PuP Packs](concepts/PuP%20Packs.md) — PinUp Player media packs: installation, standalone status
-- [VPX Lights and Rendering](concepts/VPX%20Lights%20and%20Rendering.md) — VPX lighting system: lightmaps, fading, shadows, reflections
+- [VPX Lights and Rendering](concepts/VPX%20Lights%20and%20Rendering.md) — VPX lighting system: lightmaps, fading, shadows, reflections, HDR display output
 - [VPX Stereo 3D](concepts/VPX%20Stereo%203D.md) — VR, 3D TV, and anaglyph stereoscopic rendering in VPX
 
 ### Cabinet hardware and setup
