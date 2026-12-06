@@ -61,6 +61,10 @@ Visuals:
 
 **Limitation**: there is no global default for layout appearance — to remove the default "dirty/scratched glass", a layout file must be added to **every table** (upstream feature request vpinball issue #3112, open).
 
+## Transition Note (10.9, secondary)
+
+The community transition guide advises **disabling the Nixie plugin during the initial 10.8 → 10.9 move** (observation as of 2026-12-05, not a changelog fact): as of that date it reports Nixie not coexisting nicely with **FullDMD B2S** and the DMDs rendered there, and calls it largely irrelevant for cabinet users who already have physical wear over their DMD ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md). Re-enable it once the B2S-plugin DMD path is in place.
+
 ## PuP Integration
 
 Nixie is one of the displays a [PuP Pack](PuP%20Packs.md) can render onto in standalone mode (Rev 4837+ VR-table flasher injection).

@@ -29,6 +29,7 @@ Each non-audio `medias` slot accepts a still image (`.png`, `.jpg`, `.webp`, …
 - `(Wheel) table.mp4` animates the wheel cell, `(Backglass)` video plays in the preview pane and on the cabinet backglass window, a `(ScoreView)` video plays on the cabinet's score view window, etc.
 - When a media type has both a still and an animated file, the animated one wins
 - Decoding starts when media becomes visible and pauses when it scrolls out of view; unused sessions are closed
+- The frontend lists every table in the mapped folder **whatever the layout**, but shows no playfield/wheel media for a table that has not adopted the per-table `medias` folder: the media search cannot be redirected elsewhere and honors no alternate naming conventions, per the community transition guide (2026-12-05). The frontend can **capture its own media** ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), [raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md)
 - Media naming conventions (`(Playfield)`, `(Backglass)`, `(Topper)`, `(GameInfo)`) are part of the file layout — see [VPX File Layout](VPX%20File%20Layout.md)
 
 ### Audio Media

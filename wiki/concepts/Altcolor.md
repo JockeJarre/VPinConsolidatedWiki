@@ -33,7 +33,7 @@ Altcolor is the alternate/multicolor DMD display for a table whose original mach
 ## PAC
 
 - PAC is an encrypted, closed-source release: shipped with a hardware DMD holding the decryption key, under a license whose fee went to children's charities; once decrypted a PAC is simply a PAL + VNI set ([raw/ExternalWikis/dekay-vpinball-wiki/repo/PAC-‐-not-‐(official)-supported.md](https://github.com/dekay/vpinball-wiki/wiki/PAC-%E2%80%90-not-%28official%29-supported)
-- The VPinball developers declined to support it; paths are decrypt-to-PAL+VNI, or a **Windows-only** community PAC plugin
+- The VPinball developers declined to support it; paths are decrypt-to-PAL+VNI, or a **Windows-only** community PAC plugin. The 10.9 transition guide confirms **no VPX plugin supports `.pac`** and prescribes a per-table escape hatch for cabinets that already decrypt them: disable the **B2S plugin as a table override**, so 10.9 calls the legacy components and the other screens behave as in 10.8 ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), 2026-12-05) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md)
 - ⚠️ CONFLICT (secondary source): PAC not supported by VPinball's built-in plugin system
   ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Altcolor.md](https://github.com/dekay/vpinball-wiki/wiki/Altcolor), §Introduction/§VNI Plugin) — Primary: [DMD Extensions](../projects/DMD%20Extensions.md) lists VNI/PAL/PAC as supported by *freezy's colorizer* — scopes differ: the DMD Extensions device colorizer accepts PAC; VPX's built-in plugin system does not
 

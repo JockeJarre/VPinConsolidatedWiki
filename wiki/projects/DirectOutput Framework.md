@@ -8,12 +8,14 @@ Released autumn 2015, DOF provides a multithreaded architecture ensuring optimal
 
 Since the 10.8.1 development cycle, VPX also ships a **built-in DOF plugin** — no B2S plugin installation is needed on that path, and DOF is built into VPX Standalone on Linux/macOS (since late June 2025). The community wiki's DOF guide documents this flow end to end:
 
-- Windows (built-in plugin): config files live in `%APPDATA%\VPinballX\10.8\directoutputconfig`; external B2S-plugin-era installs use `C:\DirectOutput\config`
+- Windows (built-in plugin): config files live in `%APPDATA%\VPinballX\10.8\directoutputconfig`; external B2S-plugin-era installs use `C:\DirectOutput\config`. On **10.9** the transition guide names the expected folder `%APPDATA%\Vpinball\10.9\directoutput` (new config zips unzip straight there), and the plugin can instead be pointed at an existing `DirectOutput` folder — the **DOF Config Tool** remains required and its files still need periodic updates ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), 2026-12-05) — see [VPX 10.8 to 10.9 Migration](../concepts/VPX%2010.8%20to%2010.9%20Migration.md)
 - Linux/macOS: `~/.local/share/VPinballX/10.8/directoutputconfig/` (see [VPX File Layout](../concepts/VPX%20File%20Layout.md))
 - Enable keys: 10.8.0 `[Standalone] DOFPlugin=1`; 10.8.1 `[Plugin.DOF] Enable=1` (expect churn — the codebase is moving to a plugin architecture)
 
 - ⚠️ CONFLICT (secondary source): "DOF operates as a plugin for B2S Backglass Server" (framing of this page, from the primary DOF docs)
   ([raw/ExternalWikis/dekay-vpinball-wiki/repo/DOF-‐-The-Direct-Output-Framework.md](https://github.com/dekay/vpinball-wiki/wiki/DOF-%E2%80%90-The-Direct-Output-Framework) — Primary: DOF's own docs describe the B2S.Server plugin. Both are true per era: the B2S plugin is the classic path; the built-in VPX plugin (10.8.1+) bypasses B2S
+- ⚠️ CONFLICT (secondary source): "the DOF Plugin **requires** the B2S Plugin to be enabled; with the B2S Plugin off, only the legacy B2S installation calls the legacy DOF framework"
+  ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), 2026-12-05) — Primary: the VPX plugin list documents DOF as its own built-in plugin alongside B2S ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)); the guide's own advice is scoped to cabinets that keep **legacy B2S/Pinmame** for some tables (`.pac` files, Pinemhi), for which keeping the legacy `DirectOutput` config folder means maintaining one set of configuration files
 
 ## Architecture
 
@@ -179,5 +181,6 @@ Enable logging in GlobalConfig editor for debugging. Check log files for initial
 - [Pincab Setup](../concepts/Pincab%20Setup.md) — Physical cabinet configuration
 - [SSFImpactor](SSFImpactor.md) — Bundled software controller for tactile-audio impact effects
 - [Unofficial Visual Pinball Wiki](../sources/Unofficial%20Visual%20Pinball%20Wiki.md) — source collection (secondary)
+- [VPX 10.8 to 10.9 Migration](../concepts/VPX%2010.8%20to%2010.9%20Migration.md) — DOF plugin on 10.9, config folder and legacy-B2S trade-offs
 
 

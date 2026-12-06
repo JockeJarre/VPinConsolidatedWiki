@@ -12,6 +12,7 @@ PuP Packs are the media packs consumed by [PinUp Player](../projects/PinUp%20Pla
 - The pack root is the folder containing the `*.bat` option files; extract `puppack/<rom>` **into** `pupvideos/`
 - **The option `.bat` files are the configuration**: copy `PuP-Pack_Options/<option>/*` over the pack root, then delete `PuPDesktopPunch.exe` / `PuPInit.bat`. Non-Windows users read the `.bat` files and apply the settings manually; after that the default `VPinballX.ini` suffices (Futurama example in the source)
 - Pack anatomy (screens.pup, playlists.pup, triggers.pup, PinUpPlayer.ini) is covered on [PinUp Player](../projects/PinUp%20Player.md)
+- **Under the VPX 10.9 PUP plugin** the pack is usually "just works": the plugin is told where the Backglass, Scoreview and Topper screens are, so the pack's screen mapping needs no per-table editing. The one remaining step is running the `.bat` inside the table's `pupvideos` folder once, to declare the screen configuration. When a table's DMD screen has to render **over** the PUP video, use the PUP plugin's **Edit Screens.Res** (bottom option) — the interface and steps match the [B2S-plugin DMD placement](DMD.md#vpx-109-b2s-plugin-dmd-in-player) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), 2026-12-05)
 
 ## Placement in the Legacy (Baller-Era) Layout
 

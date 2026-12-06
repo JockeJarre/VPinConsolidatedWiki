@@ -46,6 +46,13 @@ The nudge sensors are configured **while playing**, in the in-game menu: **Nudge
 5. **Nudge Strength** (0-200%, default 100%) scales the sensor's effect; **Cabinet Weight** (Cabinet Sensor only, default 113 kg) converts measured acceleration into force on the simulated cabinet
 6. Orientation: map the axis that moves with side-to-side nudges to **Side**, front-to-back to **Front**, and enable **Reversed axis** if a direction is inverted. The sensor page **plots the readings live**, which is how to check directions and scale
 
+Community addenda from the 10.8→10.9 transition guide (2026-12-05, [raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md):
+
+- **Emulated tilt plumb** at the bottom of the first Nudge & Tilt page should be turned **off** when a real tilt bob is connected (leave it on otherwise)
+- **Cabinet Weight** is described as the most consequential cabinet setting: too low yields weak nudges, too high yields wildly strong ones — estimate the fully loaded cabinet
+- The **acceleration Sensor Unit** must match the range configured in the controller's own firmware/utility: Classic Pinscape defaults to **1 gravity**, Pinscape Pico and others to **2 gravity** ("Dynamic Range" in the Pinscape Config Tool, per [Pinscape Pico](Pinscape%20Pico.md)); the unit scale is adjusted automatically once the unit is declared
+- **Velocity readings are only available from Pinscape, Pinscape Pico, and some Dude's Cab beta firmwares** as of the guide — mapping a velocity sensor the controller does not report is explicitly warned against; on Pinscape the joystick axis format must be set to **X/Y/Z + Rx/Ry/Rz Velocity** to expose them
+
 The pre-10.9 checklist ("Analog Nudge Input is Velocity", unchecking "Enable Nudge Filter", X/Y gain percentages, board-mounted-face-up + accelerometer rotation) is the historic Windows-editor UI; the equivalent choices are the sensor type, unit, and orientation fields above.
 
 ## See Also

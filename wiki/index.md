@@ -55,6 +55,7 @@ Catalog of all pages in this wiki.
 - [VPX Debugging](concepts/VPX%20Debugging.md) — First-line troubleshooting, bisecting regressions, logs, frame capture, crash reporting
 - [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, open-ended media types (incl. audio), YAML layout themes, settings, jukebox, XR
 - [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority, `medias/` media-type conventions
+- [VPX 10.8 to 10.9 Migration](concepts/VPX%2010.8%20to%2010.9%20Migration.md) — Player-side transition: Actions build, startup wizard, plugin/legacy paths, per-table B2S DMD, alias/PAC/Pinemhi edge cases, migration tools (secondary source)
 - [VPX Nixie Plugin](concepts/VPX%20Nixie%20Plugin.md) — Script-free DMD window with .nix layout files (formerly ScoreView)
 - [VPX Standalone](concepts/VPX%20Standalone.md) — Cross-platform VPX builds: Linux, macOS, iOS, Android, Batocera
 
@@ -71,7 +72,7 @@ Catalog of all pages in this wiki.
 - [Pinscape Build Guide](sources/Pinscape%20Build%20Guide.md) — Summary of 133 AsciiDoc files covering cabinet construction and the Pinscape platform
 - [PinUp Popper Docs](sources/PinUp%20Popper%20Docs.md) — Summary of 80 mirrored PinUp Popper wiki HTML pages
 - [SSFImpactor Guide](sources/SSFImpactor%20Guide.md) — Summary of the 15-page SSFImpactor user guide PDF
-- [Unofficial Visual Pinball Wiki](sources/Unofficial%20Visual%20Pinball%20Wiki.md) — Summary of 50 community wiki files covering VPX, platforms, DOF, PuP, sound/SSF (secondary source)
+- [Unofficial Visual Pinball Wiki](sources/Unofficial%20Visual%20Pinball%20Wiki.md) — Summary of 51 community wiki files covering VPX, platforms, DOF, PuP, sound/SSF, the 10.8→10.9 transition (secondary source)
 - [VPX Docs](sources/VPX%20Docs.md) — Summary of 40 Visual Pinball X documentation files
 - [VPinballX Starter](sources/VPinballX%20Starter.md) — Summary of the starter repo incl. 114-commit history as changelog source
 - [Vpxtool README](sources/Vpxtool%20README.md) — Summary of the vpxtool usage README (single-file collection)

@@ -98,6 +98,10 @@ Recommended tuning ranges, rewritten the same wave ([raw/VPX/repo/docs/PhysicVal
 - LiveUI: the legacy fly-over camera mode was **removed in 10.9.0**, replaced by the LiveUI fly camera ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - LiveUI **Audit & Fix** re-encodes table assets (built-in optimizer; vpxtool `optimize` stays the 10.8-compatible community path) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Troubleshooting,-Table-Fixes-&-Performance-Optimizations.md](https://github.com/dekay/vpinball-wiki/wiki/Troubleshooting,-Table-Fixes-&-Performance-Optimizations))
 
+## Migrating from a 10.8 Installation
+
+The community wiki maintains a player-side transition walkthrough (installing an Actions build beside 10.8, the startup wizard, `-edit` for the classic editor, plugin enable/legacy paths, per-table B2S DMD placement, alias/`user`-folder/Pinemhi edge cases) → [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install), 2026-12-05).
+
 ## Formats & Stack Changes in the 10.9 Stream
 
 - **VPZ** table pack format (folder/`.vpz` zip of JSON + untouched assets) — see [VPX File Layout](VPX%20File%20Layout.md)
@@ -111,4 +115,5 @@ Recommended tuning ranges, rewritten the same wave ([raw/VPX/repo/docs/PhysicVal
 - [VPX VR Setup](VPX%20VR%20Setup.md) · [VPX Frontend](VPX%20Frontend.md) · [VPX Latency](VPX%20Latency.md) · [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md)
 - [VPX Plunger Input](VPX%20Plunger%20Input.md) · [VPX Accelerometer Input](VPX%20Accelerometer%20Input.md) · [VPX File Layout](VPX%20File%20Layout.md) · [VPX Standalone](VPX%20Standalone.md) · [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md)
 - [VPX Scripting](VPX%20Scripting.md) — 10.9 scripting/API changes
+- [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md) — practical 10.8 → 10.9 transition steps (secondary source)
 - [VPX Quest Setup](VPX%20Quest%20Setup.md) — Native Meta Quest (Quest 3): sideload, table transfer, controller/haptics, passthrough
