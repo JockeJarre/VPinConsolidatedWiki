@@ -15,6 +15,9 @@ External resources that the wiki links to for lookup and cross-referencing, but 
 - **ClrVpin** — <https://github.com/stojy/ClrVpin/wiki>
   Long-standing virtual pinball content-management suite (VPinbox/VPDirect) with its own GitHub wiki; referenced by community pages. Link-only source proposal accepted 2026-11-20 (PR #19).
 
+- **VPX Merging Tool** — <https://github.com/MajorFrenchy/VPX-Standalone-Merging-Tool>
+  Major Frenchy's per-table packaging/migration tool (VBS strip, Popper media copy/rename) recommended by the Unofficial Visual Pinball Wiki's 10.8→10.9 transition guide; used as a migration lookup aid. Link-only source proposal accepted 2026-12-06 (PR #26).
+
 - **BGFX** — <https://bkaradzic.github.io/bgfx/>
   Rendering library declared the default VPX 10.8.1 flavor; upstream documentation for the renderer backends (Vulkan, Metal, DX11, OpenXR) behind VPX Build Differences / VR / HDR / stereo claims. Link-only source proposal accepted 2026-11-20 (PR #21).
 

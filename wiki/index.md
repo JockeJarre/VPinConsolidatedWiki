@@ -80,5 +80,6 @@ Catalog of all pages in this wiki.
 ## Meta
 
 - [References](references.md) — Link-only external references (linked, not integrated as raw sources)
+- [VPX Merging Tool](references.md#tools-frontends-and-libraries) — Link-only reference: Major Frenchy's per-table packaging/migration tool for 10.8→10.9 migration (accepted link-only 2026-12-06)
 - [AGENTS.md](AGENTS.md) — Agent instructions, wiki conventions, structure, and maintenance workflows
 - [Word Index](word-index.md) — Auto-generated word search + concordance of the most common words, rebuilt on every site build

@@ -10,7 +10,7 @@ Per the community guide ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioni
 
 - **10.8 and 10.9 coexist** — 10.9 settings live in their own per-minor-version folder, so the 10.8 install stays untouched as a fallback (corroborated by the Primary `VPinballX.ini` subfolder-per-minor-version rule, [raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md))
 - **Table/folder layouts do not have to be redone** — the legacy layout is still honored in all but a few edge cases (see §Keeping the Legacy Layout)
-- The subcomponents 10.8 required (VPinMAME, B2S Server, Freezy DMD Extensions, DOF, PinUp Popper) are drawn into VPX as plugins, so graphics/latency gains come without maintaining a half-dozen external clients
+- The subcomponents 10.8 required (VPinMAME, B2S Server, Freezy DMD Extensions, DOF, PinUP Player) are drawn into VPX as plugins, so graphics/latency gains come without maintaining a half-dozen external clients — upstream corrected the list's "Pinup Popper" to **PinUP Player** on 2026-12-06 (commit `ec33643`), consistent with the player being the media-render component rather than the PinUp Popper frontend (see [PinUp Player](../projects/PinUp%20Player.md))
 
 ## Installing 10.9
 
