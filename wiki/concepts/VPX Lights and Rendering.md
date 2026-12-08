@@ -36,10 +36,18 @@ Physical model simulating filament temperature:
 ## Shadows
 
 Dynamic **raytraced shadows** only exist between balls and lightmaps (light objects, or flashers/primitives used as the lightmap), computed by raytracing between the ball and the light source as defined in the editor (the defined surface offset by its z property) ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md)):
-- Shadow softness depends on ball-to-bulb distance and radii (bulb radius 0.1 inches)
+- Shadow softness depends on ball-to-bulb distance, the ball radius, and the **radius of the light emitting surface**, set per light with **'Light Radius'** (10.9.0+, upstream 2026-12-07; also used for the size of the light spot reflected on the balls — see below). It defaults to **0.45 × the bulb mesh size** for bulbs and to **10 VP units** for other lights, and follows these settings until it is changed ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md)). The doc formerly fixed the bulb radius at 0.1 inches
 - Enabled per light with **'Raytraced Ball Shadows'** (script: `Shadows` property, 0=off, 1=raytraced)
 - Added in VPX 10.8
 - **Pre-10.8 tables**: the 'Ball Shadows heuristic for pre-10.8 tables' setting (`Player.LegacyTableBallShadows`, **default off**, for compatibility) enables shadows automatically on selected lights, since native ball shadows on certain bulb lights were only introduced with 10.8 ([raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md), upstream 2026-11-20)
+
+### Light Radius (10.9.0, upstream 2026-12-07)
+
+Lights have a per-light **'Light Radius'** property — the radius of the light emitting surface — which defines **both** the size of the light spot reflected on the balls and the softness of the raytraced ball shadows. Used to be fixed (reflections per bulb size, shadows at a fixed 5 VP units), so existing tables change slightly ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md), [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)):
+
+- Tables saved before the property existed get the value their ball reflections used (**0.45 × bulb mesh size** for bulbs, **10 VP units** for other lights), so their **reflections are unchanged**
+- Their raytraced ball shadows used a fixed radius of **5 VP units** and now use the light radius too, so they change: **softer for inserts** (twice the previous radius) and **for bulbs larger than about 11 units, sharper**; smaller bulbs get sharper shadows
+- Setting a light's radius to **5** gives its previous shadows back, with a different reflected spot size ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md), §Light radius)
 
 ## Reflections
 
@@ -55,12 +63,17 @@ Direct rendering of lights on ball surfaces. Controlled per-light:
 - Glossy materials blur the environment reflection correctly across the whole roughness range (blending into the diffuse lighting for the roughest ones); the diffuse environment pre-computation is exact, so bright HDR suns no longer cause artifacts and tables load faster ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-03)
 - The environment edge term (rim) of glossy materials follows the **masking/shadowing of a rough surface (GGX/Smith)** — the same model is used for the point-light rims: rough materials (e.g. rubbers) get only a faint rim, smooth ones a strong one ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-03)
 - Balls reflect lights according to bulb size and distance, picking the brightest nearby lights (lights that are off are ignored) and no longer doubling inserts already reflected from the playfield ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- The **size of the reflected light spot** is set per light by its **'Light Radius'** (upstream 2026-12-07) — see §Shadows above
 
 ### Reflection Probes (10.8+)
 New system for scalable, VR-compatible reflections:
 - Handle actual playfield geometry
 - Replace older sphere mapping (equirectangular mapping for VR compatibility)
 - View-dependent rendering for correct perspective
+
+## Transparent Parts and Draw Order (10.9.0 BGFX)
+
+- **Screen-space refractions** (e.g. clear ramps) show **all the parts behind them** (as intended); previously this depended on the implicit order in the table. Transparent parts in front of them (e.g. flasher glows) are drawn **over** them, and **desktop backdrop displays** (DMD/display flashers, textboxes) are always drawn on top of the scene ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-07)
 
 ## HDR Display Output (10.9.0)
 

@@ -106,6 +106,8 @@ Common type conventions listed by the doc:
 | `(Wheel)`, `(GameHelp)`, `(GameInfo)`, `(Loading)` | wheel image, rule card, game flyer, loading video |
 | Types beginning with `Audio` — conventionally `(Audio)`, `(AudioLaunch)` | audio when showing / launching |
 
+The display media types can also be **generated automatically**: the built-in frontend captures a table in attract mode and writes `(Playfield)` / `(Backglass)` / `(ScoreView)` / `(Topper)` videos (`.f4v`) or stills (`.webp`) into the table's `medias` folder — see [VPX Frontend](VPX%20Frontend.md) §Media capture ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-12-07)
+
 - ⚠️ CONFLICT (list delta, observation only): the display-media list in [raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md) as of 2026-12-03 names `(ScoreView)` and no longer names `(DMD)` / `(FullDMD)`, which the 2026-11-27/28 revision of the same file listed among the display media types. The current list is presented as *common conventions* with open-ended custom types, so this is read as the list being rescoped (DMD media are handled through the DMD displays — see [DMD](DMD.md)), not as a feature removal ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md), both revisions)
 - A `.info` JSON sidecar distributed with the table acts as the frontend database (an `Info` field of static file/folder info plus a user/frontend `User` field), so a newly added table needs no extra frontend setup and several frontends (e.g. one for VR, one for desktop) can share the same data — see [VPX Frontend](VPX%20Frontend.md)
 

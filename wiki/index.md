@@ -30,7 +30,7 @@ Catalog of all pages in this wiki.
 - [DMD](concepts/DMD.md) — Dot Matrix Display for scores, animations, and game information
 - [Altcolor](concepts/Altcolor.md) — DMD colorization formats: PAL, patched ROM, VNI, PAC, Serum
 - [PuP Packs](concepts/PuP%20Packs.md) — PinUp Player media packs: installation, standalone status
-- [VPX Lights and Rendering](concepts/VPX%20Lights%20and%20Rendering.md) — VPX lighting system: lightmaps, fading, shadows, reflections, HDR display output
+- [VPX Lights and Rendering](concepts/VPX%20Lights%20and%20Rendering.md) — VPX lighting system: lightmaps, fading, shadows (Light Radius), reflections, HDR display output
 - [VPX Stereo 3D](concepts/VPX%20Stereo%203D.md) — VR, 3D TV, and anaglyph stereoscopic rendering in VPX
 
 ### Cabinet hardware and setup
@@ -53,7 +53,7 @@ Catalog of all pages in this wiki.
 ### VPX platforms and operation
 
 - [VPX Debugging](concepts/VPX%20Debugging.md) — First-line troubleshooting, bisecting regressions, logs, frame capture, crash reporting
-- [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, open-ended media types (incl. audio), YAML layout themes, settings, jukebox, XR
+- [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, open-ended media types (incl. audio), attract-mode media capture, YAML layout themes, settings, jukebox, XR
 - [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority, `medias/` media-type conventions
 - [VPX 10.8 to 10.9 Migration](concepts/VPX%2010.8%20to%2010.9%20Migration.md) — Player-side transition: Actions build, startup wizard, plugin/legacy paths, per-table B2S DMD, alias/PAC/Pinemhi edge cases, migration tools (secondary source)
 - [VPX Nixie Plugin](concepts/VPX%20Nixie%20Plugin.md) — Script-free DMD window with .nix layout files (formerly ScoreView)

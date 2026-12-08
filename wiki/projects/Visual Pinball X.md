@@ -100,7 +100,8 @@ VPinballX.exe [options]
   -TableIni [file]       Use custom table settings file (needs a command with a table filename)
   -PrefPath [path]       Custom preferences path
   -LessCPUthreads        Limit parallel execution
-  -CaptureAttract [n] [fps] [file] [noloop]  Capture attract frames
+  -CaptureAttract [n] [fps] [file] [noloop]  Capture attract frames (legacy QOI-sequence form)
+  -CaptureAttract [spec.json]  Capture attract medias per a JSON capture specification (frontend media capture's engine)
   -v                     Print version and quit
   -c1..c9 [param]        Custom params (GetCustomParam)
   -Minimized             Deprecated; with -Play it disables the debugger
@@ -108,6 +109,8 @@ VPinballX.exe [options]
 ```
 
 `-RegServer` / `-UnregServer` are Windows-editor-build-only; the legacy `-GLES` emission-scale override has been **removed** ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md), reworked upstream 2026-11-28/29)
+
+`-CaptureAttract spec.json` runs a **JSON capture specification** (comments allowed; relative paths relative to the spec file) — this is what the frontend media capture uses ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md) §Capture specification, upstream 2026-12-07): `version` (must be 1), `table`, `mode` (`video` default / `still`), `startupWaitSeconds` (0–300, default 30 of simulated attract mode), `playfieldViewMode` (`default`/`desktop`/`cabinet`/`fullSingleScreen`), `hide` (hidden output windows), `skipEmptyAncillaryDisplays`, `progressEvents` (`VPXCAPTURE {json}` progress/done/error lines on stdout), `workDir`, `video.{fps (1–120, default 30), maxFrames (1–36000, default 900), trimToLoop (cut at the first attract loop, default true), output (`f4v` H.264 or `qoi-sequence`), crf (0–51, default 20), preset (ultrafast–veryslow, default medium)}`, and a `displays` array (each display at most once): `id` (`playfield`, `backglass`, `scoreview`, `topper`), optional `width`/`height` (both or none, 0 = output size) and output `file` (`.webp` stills / `.f4v` videos) or `sequencePrefix` (QOI sequence); unlisted displays are disabled. The **legacy form** captures the playfield — and the backglass when shown — as QOI image sequences into a 'Capture' folder next to the table. See [VPX Frontend](../concepts/VPX%20Frontend.md) §Media capture
 
 ## Scripting
 
@@ -153,13 +156,13 @@ See [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) fo
 
 - **Lightmaps**: Flat surfaces (classic opaque, halo transparent, custom via Flasher/Primitive)
 - **Fading**: None (LED), Linear, Incandescent (physical filament temperature model at 2700K)
-- **Shadows**: Dynamic raytraced between balls and lightmaps
-- **Reflections**: Direct rendering on balls, reflection probes (10.8+)
+- **Shadows**: Dynamic raytraced between balls and lightmaps; softness follows the per-light **'Light Radius'** (10.9.0+, upstream 2026-12-07)
+- **Reflections**: Direct rendering on balls (spot size follows 'Light Radius'), reflection probes (10.8+)
 - **Ball shadows**: enabled per light ('Raytraced Ball Shadows'); pre-10.8 tables can auto-enable them on selected lights via the 'Ball Shadows heuristic for pre-10.8 tables' setting
 
 ## VPX Frontend
 
-Since 10.9.0, starting VPX without arguments opens the built-in **mini frontend** (table wheel, media, `.info` editing, filters/sorting, jukebox attract mode, color-keyed themes, cabinet/desktop/FSS/XR layouts) — see [VPX Frontend](../concepts/VPX%20Frontend.md).
+Since 10.9.0, starting VPX without arguments opens the built-in **mini frontend** (table wheel, media, `.info` editing, filters/sorting, jukebox attract mode, attract-mode **media capture**, YAML layout themes, cabinet/desktop/FSS/XR layouts) — see [VPX Frontend](../concepts/VPX%20Frontend.md).
 
 ## VPX Stereo 3D
 
@@ -203,6 +206,7 @@ The development stream was **renumbered from 10.8.1 to 10.9.0** upstream 2026-11
 - Still fully backwards compatible; input redefinition on upgrade still required
 - VR space references simplified to 2 (Room + Playfield) — see [VPX VR Setup](../concepts/VPX%20VR%20Setup.md)
 - Optional per-table Physics Profile 10.9 (new tables default to it) — see below
+- Lights gained a per-light **'Light Radius'** (upstream 2026-12-07): loaded tables keep their reflected-spot look, but their raytraced ball shadows change (were a fixed 5 VP units) — see [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) §Light Radius ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md))
 
 ## SharedMemory API
 
@@ -269,6 +273,11 @@ Captured from the 2026-11 raw refresh ([raw/VPX/repo/docs/Changelog.txt](https:/
 - **In-play keys are remappable input actions** (upstream 2026-11-24): the in-play key list is documented as defaults remappable in the in-game menu — F12 menu, ESC exit, P pause, F11 performance overlay (macOS `F1`), `F10` stereo-mode select (in VR it cycles the desktop display mode), `-`/`=` volume, keypad 5 Align VR view, `D` debugger, `O` debug balls, `Left Alt + 1` tournament file, mirror table by holding both flipper buttons at table start ([raw/VPX/repo/docs/Hotkeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/Hotkeys.txt))
 - **`RegistryKeys.txt` is now an ini-only-settings list** (upstream 2026-11-26): it documents settings read from `VPinballX.ini`/table `.ini` with **no UI exposure** — `PhysicsMaxLoops`, `Autostart` (delay before auto-start, needs `asenable`), `AutostartRetry`, `asenable`, `Mirror` (mirror the table left/right, nudge inputs follow; not in VR, also enabled by holding both flipper buttons at table start), `MinPhysLoopTime` (DirectX 9/OpenGL builds only). The registry-era `Exitconfirm`, `Volmod`, `PlungerFilter`, `PlungerNormalize` entries were dropped ([raw/VPX/repo/docs/RegistryKeys.txt](https://github.com/vpinball/vpinball/blob/master/docs/RegistryKeys.txt))
 - **VPZ pack names round-trip** (upstream 2026-11-26): when a file name is sanitized/deduplicated, the pack document carries a `name` property with the original unique name; part groups store their space reference in `reference_space` (0 inherit, 1 playfield, 2 room), the legacy `space_reference` field being read only for compatibility ([raw/VPX/repo/docs/VPZ File Format.md](https://github.com/vpinball/vpinball/blob/master/docs/VPZ%20File%20Format.md))
+- **Frontend media capture** (upstream 2026-12-07): the frontend captures a table's medias by running it in attract mode — 'Capture media' (selected table, table menu / media manager) or 'Capture all missing medias' (batch over the catalog, frontend settings' 'Media capture' section); each enabled display (playfield, backglass, score view, topper) yields an H.264 `.f4v` video or a `.webp` still (`Frontend.CaptureMode`) written to the table's `medias` folder as `(Playfield)`/`(Backglass)`/`(ScoreView)`/`(Topper)` media, replacing same-name files; the table runs muted without VR/stereo with hidden/offscreen outputs, recording after `Frontend.CaptureStartupWait` seconds of simulated attract and ending at `Frontend.CaptureVideoLength` seconds or on attract-loop detection; 'Exit Game' cancels. The engine is the new `-CaptureAttract spec.json` **JSON capture specification** ([raw/VPX/repo/docs/Command Line.md](https://github.com/vpinball/vpinball/blob/master/docs/Command%20Line.md) §Capture specification, [raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md) §Media capture) → [VPX Frontend](../concepts/VPX%20Frontend.md)
+- **Per-light 'Light Radius'** (upstream 2026-12-07): the radius of the light emitting surface now sets both the size of the light spot reflected on the balls and the softness of the raytraced ball shadows (used to be fixed: reflections per bulb, shadows at 5 VP units); tables saved before it keep their reflection values (0.45 × bulb mesh size for bulbs, 10 VP units for other lights) but their shadows change — inserts softer, bulbs >~11 units sharper; radius 5 restores the old shadows → [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), [raw/VPX/repo/docs/Lights.md](https://github.com/vpinball/vpinball/blob/master/docs/Lights.md), [raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md) §Light radius)
+- **Theme wheels gained vertical and spoke layouts** (upstream 2026-12-07): the frontend theme `wheel` element adds `orientation` (horizontal/vertical), `rotation` + `pivot` (spokes turning around a hub), `cells` (1–31, default 7) and `unselected-alpha`; the text placeholders gain `{description}`; the changelog feature bullet was rewritten to describe themes as YAML documents and the LiveEditor as "as powerful (maybe even more) as the 'old' Windows UI Editor" → [VPX Frontend](../concepts/VPX%20Frontend.md) ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- **UltraDMD options moved into the in-game UI** (upstream 2026-12-07, scripts 3.62): `UltraDMD_Options.vbs` 1.1 — the UltraDMD options (full color, text color, size and position overrides) are VPX table options set on the in-game UI **'Table Options'** page; `ShowDMDOptions` is kept for existing tables and only points to that page instead of opening its own dialog → [VPX Scripting](../concepts/VPX%20Scripting.md), [DMD](../concepts/DMD.md) ([raw/VPX/repo/docs/Changelog_Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog_Scripts.txt))
+- **Screen-space refraction ordering fixed** (upstream 2026-12-07, BGFX): refractions (e.g. clear ramps) show all parts behind them regardless of table order; transparent parts in front (flasher glows) draw over them; desktop backdrop displays (DMD/display flashers, textboxes) always draw on top → [VPX Lights and Rendering](../concepts/VPX%20Lights%20and%20Rendering.md) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 
 ## See Also
 
