@@ -9,7 +9,7 @@ Latency in [Visual Pinball X](../projects/Visual%20Pinball%20X.md) is the delay 
 ## Three Types of Latency
 
 ### 1. Input Latency
-Time from physical stimulus to VPX processing. Target: **<1ms**. VPX polls input continuously. As of upstream 2026-12-01, the Windows build reads the keyboard through **raw input** (lower latency); the **'Raw Keyboard Input'** setting turns it back off if key-remapping tools (e.g. AutoHotkey) misbehave ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
+Time from physical stimulus to VPX processing. Target: **<1ms**. VPX polls input continuously. As of upstream 2026-12-01, the Windows build reads the keyboard through **raw input** (lower latency); the **'Raw Keyboard Input'** setting turns it back off if key-remapping tools (e.g. AutoHotkey) or external frontends misbehave (upstream 2026-12-08) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
 
 ### 2. Physics/Emulation Latency
 Time from input event to emulation awareness. Typically **~0.5ms** for WPC machines. Optimized with FastFlips (see below).

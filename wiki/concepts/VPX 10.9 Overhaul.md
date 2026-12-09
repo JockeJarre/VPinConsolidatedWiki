@@ -86,7 +86,7 @@ Recommended tuning ranges, rewritten the same wave ([raw/VPX/repo/docs/PhysicVal
 
 ## Input Reworks in 10.9
 
-- On Windows the keyboard is read through **raw input** (lower latency); the **'Raw Keyboard Input'** setting disables it if input-remapping tools (e.g. AutoHotkey) misbehave ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-01)
+- On Windows the keyboard is read through **raw input** (lower latency); the **'Raw Keyboard Input'** setting disables it if input-remapping tools (e.g. AutoHotkey) or external frontends misbehave ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-01/2026-12-08)
 - The 'disable Escape key' option is gone: Escape is a regular remappable action, **Exit Game** (exits the table directly, or goes back in the UI/frontend)
 - **Touch controls reworked**: 13 labelled touch areas (new: Extra Ball and Lockbar; magna saves moved below the flippers, nudge areas moved); zone names shown for a few seconds on first table start, overlay toggleable from the in-game menu and the input settings — see [VPX Standalone](VPX%20Standalone.md)
 - **Meta Quest** is listed in the 10.9.0 platform list of the standalone player — see [VPX Quest Setup](VPX%20Quest%20Setup.md) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-01)
