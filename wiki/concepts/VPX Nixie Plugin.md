@@ -63,7 +63,7 @@ Visuals:
 
 ## Transition Note (10.9, secondary)
 
-The community transition guide advises **disabling the Nixie plugin during the initial 10.8 → 10.9 move** (observation as of 2026-12-05, not a changelog fact): as of that date it reports Nixie not coexisting nicely with **FullDMD B2S** and the DMDs rendered there, and calls it largely irrelevant for cabinet users who already have physical wear over their DMD ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md). Re-enable it once the B2S-plugin DMD path is in place.
+The community transition guide advises **disabling the Nixie plugin during the initial 10.8 → 10.9 move**, scoped (guidance tempered upstream 2026-12-09) to **3-screen cabinets running FullDMD**: there Nixie does not coexist nicely with FullDMD B2S and the DMDs rendered there (an observation from the community guide, not a changelog fact); with a **DMD-sized third screen, or without FullDMD, the guide says to leave it on**. It notes the more technically correct handling would be raising the B2S/PUP priority above Nixie in the Scoreview display settings — disabling is presented as the simpler short-term solution, and one dev has intimated Nixie may later gain functions unrelated to DMDs, so a priority fix is more future-proof ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md).
 
 ## PuP Integration
 
