@@ -108,7 +108,7 @@ The community wiki maintains a player-side transition walkthrough (installing an
 - **ScoreView → Nixie** plugin (`.nix` layouts) — see [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md); **B2S plugin enabled by default as backglass renderer** (10.8.1-era `[Plugin.B2SLegacy]` key not in the 10.9 plugin set)
 - **Opus audio** (`Ogg Opus`, libopusfile) for table sounds/music
 - **System scripts 3.62**: `spike1.vbs` (Stern Spike 1), `tecnoplay.vbs`, `wpc_ph.vbs`, `p2k.vbs`, `pinheck.vbs`, `playbar.vbs`; hardcoded F4/F5/F6/F12 VPinMAME keys removed — display lock/size, dips and volume moved to in-game table options ([raw/VPX/repo/docs/Changelog_Scripts.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog_Scripts.txt))
-- **Standalone player for all platforms including Windows** (libwinevbs avoids VBScript scanning stutters); mobile apps published (iOS 26+, Android 13+, Quest sideload) — see [VPX Standalone](VPX%20Standalone.md) ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md), upstream 2026-11-27)
+- **Standalone player for all platforms including Windows** (libwinevbs avoids VBScript scanning stutters); mobile apps published (iOS 26+, Android 14+ since 2026-12-10, Quest sideload) — see [VPX Standalone](VPX%20Standalone.md) ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md), upstream 2026-11-27)
 
 ## See Also
 - [Visual Pinball X](../projects/Visual%20Pinball%20X.md) — project page, incl. the chronological late-2026 change log

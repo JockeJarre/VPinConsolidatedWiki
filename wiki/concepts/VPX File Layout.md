@@ -103,7 +103,7 @@ Common type conventions listed by the doc:
 | Type | Use |
 |---|---|
 | `(Playfield)`, `(Backglass)`, `(ScoreView)`, `(Topper)`, `(Other)`, `(RealDMD)`, `(RealColorDMD)` | media for the corresponding display |
-| `(Wheel)`, `(GameHelp)`, `(GameInfo)`, `(Loading)` | wheel image, rule card, game flyer, loading video |
+| `(Wheel)`, `(GameHelp)`, `(GameInfo)`, `(Loading)`, `(Logo)` | wheel image, rule card, game flyer, loading video, title logo (upstream 2026-12-10) |
 | Types beginning with `Audio` — conventionally `(Audio)`, `(AudioLaunch)` | audio when showing / launching |
 
 The display media types can also be **generated automatically**: the built-in frontend captures a table in attract mode and writes `(Playfield)` / `(Backglass)` / `(ScoreView)` / `(Topper)` videos (`.f4v`) or stills (`.webp`) into the table's `medias` folder — see [VPX Frontend](VPX%20Frontend.md) §Media capture ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), upstream 2026-12-07)

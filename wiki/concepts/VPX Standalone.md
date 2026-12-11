@@ -51,7 +51,7 @@ Script-compatibility bugs are tracked in `standalone/docs/vbscript.md`; the **js
 - ROM audio UI: the PinMAME `~` channel-volume and Tab dip-switch keys are **not supported in Standalone**; on Linux, run the `xpinmame-linux-x64` GitHub Actions artifact (`XLIB_SKIP_ARGB_VISUALS=1 ./xpinmame -rompath … -dsp-plugin oss <rom>`; OSS audio via `osspd`/`padsp`), edit with `~`/Tab, then copy the produced `.cfg` files into the table's `pinmame/cfg/` ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux)
 - **iOS renders one window at a time** (SDL limitation): B2S backglass and PuP overlays unsupported; Linux/macOS multi-window works via window managers (see [Screen Configuration](Screen%20Configuration.md), [VPinFE](../projects/VPinFE.md))
 - External DMD: **ZeDMD / ZeDMD-WiFi / Pixelcade**, via DMDServer (libdmdutil; easiest as ZeDMDOS on a Raspberry Pi) or direct WiFi on Android
-- The iPhone/iPad App Store build requires **iOS 26.6 or later** (Android: 64-bit device running Android 13+) ([raw/VPX/repo/docs/Mobile.md](https://github.com/vpinball/vpinball/blob/master/docs/Mobile.md), raised upstream 2026-11-26)
+- The iPhone/iPad App Store build requires **iOS 26.6 or later** (Android: 64-bit device running Android 14+ — raised from 13 upstream 2026-12-10) ([raw/VPX/repo/docs/Mobile.md](https://github.com/vpinball/vpinball/blob/master/docs/Mobile.md), raised upstream 2026-11-26)
 - Haptics (iOS/Android), iOS 18 Game Mode, Serum [Altcolor](Altcolor.md), AltSound supported on iOS
 
 ## Batocera
