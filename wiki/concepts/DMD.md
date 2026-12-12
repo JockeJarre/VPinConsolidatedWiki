@@ -11,6 +11,8 @@ Real pinball machines from the early 1990s onward replaced mechanical score reel
 
 Common resolutions (shared with [VPX Nixie Plugin](VPX%20Nixie%20Plugin.md) presets): usual DMD 128×32 (4:1), hi-res 256×64, wide 128×16 (8:1), Sega 192×64 (3:1).
 
+The **DMDUtil plugin** in the 10.9 line renders to physical DMDs (ZeDMD, …) and additionally supports **dumping the DMD frames to a folder for debugging** — the original frames, a luminance version, or the frames as sent to the devices (upstream 2026-12-12; [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)).
+
 ## Display Profiles
 
 VPinball renders **8 alphanumeric display profiles** and **7 DMD display profiles**, selected via F12 LiveUI → `Alpha/DMD Profile Settings` ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays.md](https://github.com/dekay/vpinball-wiki/wiki/Backglasses,-Alphanumeric,-and-Dot-Matrix-Displays) §Display Profiles):

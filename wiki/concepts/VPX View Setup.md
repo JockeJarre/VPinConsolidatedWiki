@@ -22,7 +22,7 @@ Traditional video game camera. Default for desktop computers. Configured via the
 | Field Of View | Vertical field of view, 25-90 degrees |
 | Horizontal/Vertical Offset | Lens shift of the projection |
 | Table X/Y/Z Scale | Stretch the scene, 50-150% ('Lock XYZ Scale' keeps them equal) |
-| Viewport Rotation | Rotate the rendered view (degrees) |
+| Viewport Rotation | Rotate the rendered view (degrees); restricted to **quarter turns (0/90/180/270)** in all view modes — other angles are snapped to the nearest quarter turn (upstream 2026-12-12, [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)) |
 
 ### Avoiding Distortion
 To prevent "egg-shaped" ball distortion:
@@ -40,7 +40,7 @@ Designed for [pincab setups](Pincab%20Setup.md) where a TV screen sits inside th
 | Screen Width/Height | Physical screen dimensions in centimeters (width = longest edge) |
 | Screen Inclination | Angle between horizontal and the screen (degrees) |
 | Player X/Y/Z | Physical player position relative to screen (also shown in the 'Point Of View' page in Window mode) |
-| Cabinet Autofit Mode (`Player.CabinetAutofitMode`) | 'Manual', 'Fit Table' (auto fit without stretch) or 'Fit Screen' (auto fit with table stretch); with automatic fitting, 'Cabinet Autofit Pos' sets the relative lower-flipper position (0% = bottom of screen) |
+| Cabinet Autofit Mode (`Player.CabinetAutofitMode`) | 'Manual', 'Fit Table' (auto fit without stretch) or 'Fit Screen' (auto fit with table stretch); with automatic fitting, 'Cabinet Autofit Pos' sets the relative lower-flipper position (0% = bottom of screen); changing the mode in the settings also **applies the fit once right away** (upstream 2026-12-12, [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)) |
 
 **Per-Table Settings** (in 'Manual' mode, `F12` > **Point Of View**):
 | Parameter | Description |
