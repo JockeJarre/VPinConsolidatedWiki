@@ -64,7 +64,7 @@ Batocera 42 (beta channel **BUTTERFLY** for current builds) packages VPinball as
 
 ## Desktop / Linux Windowing
 
-Pure Wayland forbids the multi-screen placement a pincab needs; **KDE KWin is recommended** (window rules, layers, cursor/taskbar hiding, "Focus under mouse" — VPX pauses the table until the Playfield window has focus). Concrete rule coordinates and window-title strings for a 2-screen cab, plus Sway/Hyprland setups, are documented on the community Linux page ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux) **Do not rotate the playfield display** on Linux — VPinFE assumes unrotated output; Cabinet Mode rotates the table.
+Pure Wayland forbids the multi-screen placement a pincab needs; **KDE KWin is recommended** (window rules, layers, cursor/taskbar hiding, "Focus under mouse" — VPX pauses the table until the Playfield window has focus). Concrete rule coordinates and window-title strings for a 2-screen cab, plus Sway/Hyprland setups, are documented on the community Linux page ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux) **Do not rotate the playfield display** on Linux — VPinFE assumes unrotated output; Cabinet Mode rotates the table. The page's X11-winds-down discussion was updated upstream 2026-12-12: **Batocera has transitioned from X11 to Wayland** via the "labwc" compositor (it previously still depended on X11).
 
 ## Community Tools
 

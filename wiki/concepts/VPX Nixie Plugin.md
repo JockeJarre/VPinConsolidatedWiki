@@ -6,14 +6,14 @@ The Nixie plugin (formerly **ScoreView**) displays the DMD **without any table-s
 
 ## Rename Note (2026-10)
 
-The plugin shipped as "ScoreView" with `.scv` layout files through 2026-04. Upstream renamed it to **Nixie** in October 2026, and layouts switched from `.scv` to `.nix` with target-display sections ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md): *"Table file v1.1.nix — Nixie plugin will use this layout file if present (otherwise defaulting to its bundled layouts folder)"*). The community wiki page still documents the plugin under its old ScoreView name — the feature details below carry over.
+The plugin shipped as "ScoreView" with `.scv` layout files through 2026-04. Upstream renamed it to **Nixie** in October 2026, and layouts switched from `.scv` to `.nix` with target-display sections ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md): *"Table file v1.1.nix — Nixie plugin will use this layout file if present (otherwise defaulting to its bundled layouts folder)"*). The community wiki followed suit upstream 2026-12-12: its page was **renamed `ScoreView-Plugin` → `Nixie-Plugin`** and now opens with "The Nixie Plugin is used to display the DMD without the need to modify the Script" — though the page body still uses the ScoreView UI naming and `.scv` wording, so the feature details below carry over.
 
-- ⚠️ CONFLICT (secondary source): plugin named ScoreView, layout extension `.scv`
-  ([raw/ExternalWikis/dekay-vpinball-wiki/repo/ScoreView-Plugin.md](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin)) — Primary: plugin renamed to Nixie, layouts `.nix` ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md))
+- ⚠️ CONFLICT (secondary source): plugin named ScoreView, layout extension `.scv` (page body wording; the page itself was renamed to Nixie-Plugin upstream 2026-12-12)
+  ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Nixie-Plugin.md](https://github.com/dekay/vpinball-wiki/wiki/Nixie-Plugin), formerly `ScoreView-Plugin`) — Primary: plugin renamed to Nixie, layouts `.nix` ([raw/VPX/repo/docs/FileLayout.md](https://github.com/vpinball/vpinball/blob/master/docs/FileLayout.md))
 
 ## Activation
 
-([raw/ExternalWikis/dekay-vpinball-wiki/repo/ScoreView-Plugin.md](https://github.com/dekay/vpinball-wiki/wiki/ScoreView-Plugin))
+([raw/ExternalWikis/dekay-vpinball-wiki/repo/Nixie-Plugin.md](https://github.com/dekay/vpinball-wiki/wiki/Nixie-Plugin), formerly `ScoreView-Plugin`)
 
 1. Load the table
 2. Open the options menu by **tapping the top-right edge** of the screen
@@ -63,7 +63,7 @@ Visuals:
 
 ## Transition Note (10.9, secondary)
 
-The community transition guide advises **disabling the Nixie plugin during the initial 10.8 → 10.9 move**, scoped (guidance tempered upstream 2026-12-09) to **3-screen cabinets running FullDMD**: there Nixie does not coexist nicely with FullDMD B2S and the DMDs rendered there (an observation from the community guide, not a changelog fact); with a **DMD-sized third screen, or without FullDMD, the guide says to leave it on**. It notes the more technically correct handling would be raising the B2S/PUP priority above Nixie in the Scoreview display settings — disabling is presented as the simpler short-term solution, and one dev has intimated Nixie may later gain functions unrelated to DMDs, so a priority fix is more future-proof ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md).
+The community transition guide's Nixie advice for the 10.8 → 10.9 move was re-revised upstream 2026-12-12, **retracting the earlier disable recommendation**: Nixie has meanwhile become an **ancillary requirement for some Spike 2 emulation options**, so with future-proofing in mind the priority clash with FullDMD B2S should be solved "the right way" from the beginning instead of disabling the plugin. For **3-screen FullDMD cabinets**: in Display Settings → Scoreview Display, set the **Renderer Priorities** numbers near the bottom of the page (highest number wins) so **PUP is highest (say 5), B2S next (3), Nixie lowest (1)** — otherwise the FullDMD screen won't show up on any table that activates Nixie (observations from the community guide, not a changelog fact). For **SlimDMD** setups, Nixie will most likely want the **highest** priority. History: the 2026-12-09 revision had scoped a "disable Nixie during the transition" recommendation to 3-screen FullDMD cabinets (Nixie does not coexist nicely with FullDMD B2S and the DMDs rendered there), with a note that raising the B2S/PUP priority above Nixie was the more technically correct handling — that note is now the guide's actual advice ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Transitioning-to-10.9-from-a-10.8-Install.md](https://github.com/dekay/vpinball-wiki/wiki/Transitioning-to-10.9-from-a-10.8-Install)) — see [VPX 10.8 to 10.9 Migration](VPX%2010.8%20to%2010.9%20Migration.md).
 
 ## PuP Integration
 

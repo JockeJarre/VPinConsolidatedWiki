@@ -55,7 +55,7 @@ Catalog of all pages in this wiki.
 - [VPX Debugging](concepts/VPX%20Debugging.md) — First-line troubleshooting, bisecting regressions, logs, frame capture, crash reporting
 - [VPX Frontend](concepts/VPX%20Frontend.md) — Built-in table-wheel frontend (10.9.0): catalog scan, open-ended media types (incl. audio), attract-mode media capture, YAML layout themes, settings, jukebox, XR
 - [VPX File Layout](concepts/VPX%20File%20Layout.md) — Per-table file organization, config paths, companion-file search priority, `medias/` media-type conventions
-- [VPX 10.8 to 10.9 Migration](concepts/VPX%2010.8%20to%2010.9%20Migration.md) — Player-side transition: Actions build, startup wizard, plugin/legacy paths, per-table B2S DMD, alias/PAC/Pinemhi edge cases, migration tools (secondary source)
+- [VPX 10.8 to 10.9 Migration](concepts/VPX%2010.8%20to%2010.9%20Migration.md) — Player-side transition: beta/Actions builds and the mainline-vs-Legacy choice, startup wizard, plugin/legacy paths, per-table B2S DMD, Nixie renderer priorities, alias/PAC/Pinemhi edge cases, migration tools (secondary source)
 - [VPX Nixie Plugin](concepts/VPX%20Nixie%20Plugin.md) — Script-free DMD window with .nix layout files (formerly ScoreView)
 - [VPX Standalone](concepts/VPX%20Standalone.md) — Cross-platform VPX builds: Linux, macOS, iOS, Android, Batocera
 

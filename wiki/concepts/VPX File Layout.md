@@ -68,7 +68,7 @@ Table Name (Manufacturer Year)/
 │   └── altsound/                  <= pinmame-scoped alt sound
 ├── pupvideos/                     <= PinUp Player videos (see PuP Packs)
 ├── scripts/                       <= extra scripts, searched with the core script folder
-├── serum/<rom>/                   <= Serum DMD colorization (see Altcolor)
+├── serum/<rom>/                   <= Serum DMD colorization, file `<rom>.cROMc` (tree entry switched from `.crz` upstream 2026-12-13; see Altcolor)
 ├── vni/<rom>/                     <= PAL+VNI colorization (see Altcolor)
 ├── Table Name.UltraDMD/           <= FlexDMD/UltraDMD content (folder name set in the table script)
 └── user/                          <= script-saved values (VPReg.ini; a legacy VPReg.stg is still read)

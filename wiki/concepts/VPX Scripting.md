@@ -93,6 +93,7 @@ End Sub
 | `MusicVolume(vol)` | Set music volume |
 
 - Table sounds and music may be `Ogg Opus` files (`.opus`, decoded by libopusfile) — added in the 10.8.1 stream ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- `PlaySound` parameter semantics spelled out in the API reference (upstream 2026-12-13): **negative `loopcount` loops indefinitely**; `useexisting` **0** starts a new voice (non-infinite sounds may overlap themselves), **1** reuses the first existing voice; when a voice is reused, `restart` **1** restarts it from the beginning and **0** only applies the new settings — infinite loops never overlap ([raw/VPX/repo/docs/Script API Reference.md](https://github.com/vpinball/vpinball/blob/master/docs/Script%20API%20Reference.md))
 
 ## DMD Control
 
