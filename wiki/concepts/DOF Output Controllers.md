@@ -87,6 +87,8 @@ Output controllers are defined in the DOF **CabinetConfig** XML:
 
 [DOF Toys and Effects](DOF%20Toys%20and%20Effects.md) reference controller outputs by name (e.g., `LedWiz 01.01` for LedWiz unit 1, output 1).
 
+The authoritative list of valid XML parameters for every built-in controller is DOF's own built-in output controllers documentation ([raw/DOF/repo/Documentation/66_OutputControllers_BuiltIn.md](https://github.com/DirectOutput/DirectOutput/blob/master/Documentation/66_OutputControllers_BuiltIn.md)) — the community wiki's DOF page explicitly points to the DirectOutput website's rendered version of it when hand-editing a cabinet.xml ([raw/ExternalWikis/dekay-vpinball-wiki/repo/DOF-‐-The-Direct-Output-Framework.md](https://github.com/dekay/vpinball-wiki/wiki/DOF-%E2%80%90-The-Direct-Output-Framework), §The cabinet.xml File, added upstream 2026-12-14)
+
 ## DOF Abstraction
 
 DOF manages all outputs through an abstract `IOutput` interface, allowing cross-controller compatibility. A [toy](DOF%20Toys%20and%20Effects.md) can be mapped to any controller's output regardless of hardware type. Each controller runs on its own thread for non-blocking communication.
