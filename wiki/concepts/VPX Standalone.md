@@ -64,7 +64,16 @@ Batocera 42 (beta channel **BUTTERFLY** for current builds) packages VPinball as
 
 ## Desktop / Linux Windowing
 
-Pure Wayland forbids the multi-screen placement a pincab needs; **KDE KWin is recommended** (window rules, layers, cursor/taskbar hiding, "Focus under mouse" — VPX pauses the table until the Playfield window has focus). Concrete rule coordinates and window-title strings for a 2-screen cab, plus Sway/Hyprland setups, are documented on the community Linux page ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux) **Do not rotate the playfield display** on Linux — VPinFE assumes unrotated output; Cabinet Mode rotates the table. The page's X11-winds-down discussion was updated upstream 2026-12-12: **Batocera has transitioned from X11 to Wayland** via the "labwc" compositor (it previously still depended on X11).
+Pure Wayland forbids the multi-screen placement a pincab needs; **KDE KWin is recommended** (window rules, layers, cursor/taskbar hiding, "Focus under pointer" — VPX pauses the table until the Playfield window has focus; the community page renamed the option from "Focus under mouse" upstream 2026-12-15). Concrete rule coordinates and window-title strings for a 2-screen cab, plus Sway/Hyprland setups, are documented on the community Linux page ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux); upstream 2026-12-15 notes that a **3-screen cabinet likely needs none of these rules** — Borderless Fullscreen per screen — while a 2-screen cab still needs the windowed Scoreview rules and Focus under pointer) **Do not rotate the playfield display** on Linux — VPinFE assumes unrotated output; Cabinet Mode rotates the table. The page's X11-winds-down discussion was updated upstream 2026-12-12: **Batocera has transitioned from X11 to Wayland** via the "labwc" compositor (it previously still depended on X11).
+
+**Frame Pacing under Wayland (added upstream 2026-12-14/15, secondary)** — Frame Pacing is the default synchronization scheme in VPX 10.9+, but on Wayland with **Mesa-driven GPUs** (everything except Nvidia's proprietary driver) it can leave VPX **stuck at half the monitor's refresh rate** unless two things are configured (the cause is rooted in Mesa; upstream points at [vpinball PR #4730](https://github.com/vpinball/vpinball/pull/4730)):
+
+1. In `F12` → Graphics Settings: backend **Vulkan** (the Linux default), Display Synchronization **Frame Pacing** (the default), and **Max. Prerendered Frames = 2** (must be changed from the default 1; ini form: `GfxBackend = Vulkan`, `SyncMode = 3`, `MaxPrerenderedFrames = 2`), saved globally.
+2. Window-manager configuration — raising the prerender count alone is not enough:
+   - **KDE**: an executable script `~/.config/plasma-workspace/env/kwin_env.sh` exporting `KWIN_WAYLAND_SUPPORT_COMMIT_TIMING_V1=0` and `KWIN_DRM_NO_DIRECT_SCANOUT=1`, then log out/in (verify with `qdbus6 org.kde.KWin /KWin supportInformation | grep -A 3 "Environment"`)
+   - **Hyprland**: add `render { direct_scanout = false; commit_timing_enabled = false; }` to `~/.config/hypr/hyprland.conf`, then log out/in
+
+   [VPinOS](https://github.com/vpinos/vpinos) takes care of both behind the scenes. Verify with the `F11` FPS counter. See also the latency trade-off notes in [VPX Latency](VPX%20Latency.md) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/Linux.md](https://github.com/dekay/vpinball-wiki/wiki/Linux)) — secondary-source procedure
 
 ## Community Tools
 
