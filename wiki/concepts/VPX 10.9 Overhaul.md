@@ -23,6 +23,7 @@ The 10.9 flagship flavor is BGFX: multithreaded engine, HDR display support, rea
 
 - Balls are **analytically raytraced per pixel** (exact silhouette/shading, no mesh facets) with raytraced true motion blur in BGFX (not in VR/headtracking); balls reflect nearby lights per bulb size/distance — 10.9.0+ ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 - x86/x64 BGFX builds (Windows, Linux, macOS) require an **SSE4.2-capable CPU** (Intel Core i 1st gen./Nehalem, AMD Bulldozer/Jaguar or newer); the DX9 and OpenGL variants stay on SSE2 (changelog feature list, upstream 2026-12-14) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- **DMD and segment display brightness is physically calibrated** (flagged "changed since the 10.9.0 betas", upstream 2026-12-16): 1.0 = SDR white (~200 nits) from display datasheets, new 'Dot Brightness' / segment 'Brightness' / 'Unlit Dot Tint' defaults, and the Reinhard display tonemapping curve replaced by hue-preserving mappings — beta-set values are kept and may need resetting/scaling → [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md)
 - **Ball latency compensation is automatic** (rendered at the predicted display position, no user setting) as of the 10.9.0 docs ([raw/VPX/repo/docs/Latency.md](https://github.com/vpinball/vpinball/blob/master/docs/Latency.md))
 
 ## Physics Profile 10.9

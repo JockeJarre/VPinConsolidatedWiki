@@ -4,10 +4,10 @@
 
 ## Contents
 
-- `README.md` — full ini/configuration documentation (version routing, TableNameExceptions, AddParameter/AddPath, version-dependent sections, local table-directory ini, ScrollLock/NumLock/Shift/Ctrl switching, pre/post cmd files)
+- `README.md` — full ini/configuration documentation (version routing, TableNameExceptions, AddParameter/RemoveParameter/AddPath, version-dependent sections, local table-directory ini, ScrollLock/NumLock/Shift/Ctrl switching, pre/post cmd files incl. the exe-adjacent last-resort search)
 - `VPinballX.starter/` — C# sources (Windows, .NET 8)
 - `doc/` — third-party license texts (OpenMcdf, ConfigParser)
-- **Git log (114 commits)** — changelog source; notable undocumented behaviors filed on the project page
+- **Git log (116 commits)** — changelog source; notable undocumented behaviors filed on the project page
 
 ## Freshness
 

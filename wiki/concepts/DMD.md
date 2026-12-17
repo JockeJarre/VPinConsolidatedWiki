@@ -30,6 +30,8 @@ VPinball renders **8 alphanumeric display profiles** and **7 DMD display profile
 
 The ini names are `ProfileX` in the `[Alpha]` / `[DMD]` sections of `VPinballX.ini`. VPX renders **unlit** segments/dots grey by default (hardware-accurate); for more "pop", set the unlit color to black per profile — LiveUI RGB sliders, or in the ini: `[Alpha] ProfileXUnlit=0` and `[DMD] ProfileXUnlitDotColor=0`.
 
+Since 10.9.0 the DMD and segment display brightness is **physically calibrated** (1.0 = SDR white, ~200 nits, from display datasheets): new **'Dot Brightness'** defaults are 1 for the plasma profiles and 2 for the LED ones (was 25), the **'Unlit Dot Tint'** default is **0x303030** (was 0x404040, ~30:1 lit/unlit contrast), and brightness is the luminance of a lit dot whatever its color. Values set during the 10.9.0 betas are kept and may need resetting or scaling — full details on [VPX Lights and Rendering](VPX%20Lights%20and%20Rendering.md) §Display Brightness Calibration and Tonemapping ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-16).
+
 ## Virtual DMD Implementations
 
 The DMD rendering-pipeline diagram lives on the [FlexDMD](../projects/FlexDMD.md) page.

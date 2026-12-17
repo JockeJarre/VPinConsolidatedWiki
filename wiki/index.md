@@ -74,7 +74,7 @@ Catalog of all pages in this wiki.
 - [SSFImpactor Guide](sources/SSFImpactor%20Guide.md) — Summary of the 15-page SSFImpactor user guide PDF
 - [Unofficial Visual Pinball Wiki](sources/Unofficial%20Visual%20Pinball%20Wiki.md) — Summary of 51 community wiki files covering VPX, platforms, DOF, PuP, sound/SSF, the 10.8→10.9 transition (secondary source)
 - [VPX Docs](sources/VPX%20Docs.md) — Summary of 40 Visual Pinball X documentation files
-- [VPinballX Starter](sources/VPinballX%20Starter.md) — Summary of the starter repo incl. 114-commit history as changelog source
+- [VPinballX Starter](sources/VPinballX%20Starter.md) — Summary of the starter repo incl. 116-commit history as changelog source
 - [Vpxtool README](sources/Vpxtool%20README.md) — Summary of the vpxtool usage README (single-file collection)
 
 ## Meta

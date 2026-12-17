@@ -75,9 +75,19 @@ New system for scalable, VR-compatible reflections:
 
 - **Screen-space refractions** (e.g. clear ramps) show **all the parts behind them** (as intended); previously this depended on the implicit order in the table. Transparent parts in front of them (e.g. flasher glows) are drawn **over** them, and **desktop backdrop displays** (DMD/display flashers, textboxes) are always drawn on top of the scene ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt), upstream 2026-12-07)
 
+## Display Brightness Calibration and Tonemapping (10.9.0)
+
+Flagged upstream as **"CHANGED SINCE THE 10.9.0 BETAS — may need attention when updating"** (upstream 2026-12-16; [raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)):
+
+- **DMD and segment display brightness is now physically calibrated** like the rest of the scene (**1.0 = SDR white, about 200 nits**), derived from display datasheets: plasma DMD 50 fL (170 cd/m²), LED DMD 100 fL, plasma digits 100 fL at 1/16 and 210 fL at 1/7 multiplexing. The brightness is the luminance of a lit dot or segment **whatever its color** (profile tint × part color), so colored displays (like an orange neon one) are no longer darker than white ones
+- New defaults as a result: DMD **'Dot Brightness' 1** for the plasma profiles (Legacy, Neon Plasma, Generic Plasma) and **2** for the LED ones (was 25); segment **'Brightness' 2.5** (was 5 — a compromise between alphanumeric and numeric displays, and an estimate for VFD and LED); DMD **'Unlit Dot Tint' 0x303030** (was 0x404040), matching the ~30:1 lit/unlit contrast of plasma DMDs — see [DMD](DMD.md) §Display Profiles
+- **Colorized (RGB) DMD frames are authored for SDR** and are not compensated: their white sits at the brightness level (SDR white at 1)
+- **Values set during the 10.9.0 betas are kept** and may now look far too bright: reset them (empty value in `VPinballX.ini` or the table `.ini`), or scale them down (DMD values by ~1/25, segment values by ~1/2)
+- **The Reinhard tonemapping curve is gone for displays** on the desktop backdrop, in an embedded window or in their own window (backglass, score view, topper) — it compressed DMD shades and segment levels towards white and shifted colored displays towards yellow. All mappings now **keep the hue**: CRT, LCD and video displays are shown as authored, only clipping what exceeds white (or the HDR display peak); DMD (also colorized frames) and segment displays are shown at their level while it fits under white (or the peak), otherwise kept mostly linear with the highest levels compressed
+
 ## HDR Display Output (10.9.0)
 
-Wide Color Gamut output ("HDR display" support), BGFX ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)):
+Wide Color Gamut output ("HDR display" support) — **BGFX only: DirectX 11/12 and Vulkan on Windows, Vulkan on Linux/Wayland, Metal on macOS** (platform-scope wording updated upstream 2026-12-16; formerly "BGFX using DirectX output only") ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt)):
 
 - An additional video preference option **ignores all tonemappers** to fully exploit the high dynamic range (tonemapping disabled by default, which is recommended), plus a **global exposure scale multiplier** to adapt to the display's capabilities; on HDR displays the **bloom postprocessing is disabled** as it is not needed anymore. Windows 11 together with the MS HDR calibration tool is recommended for best results with the optimal range
 - **Live tracking** (rework upstream 2026-12-05): the SDR white level and HDR headroom of the display are followed **while playing**, whenever the OS reports them (Windows display configuration changes, Wayland compositor settings, window moved to another display); switching HDR on/off in the OS requires a player restart
@@ -86,7 +96,7 @@ Wide Color Gamut output ("HDR display" support), BGFX ([raw/VPX/repo/docs/Change
 - **'HDR Highlight Mapping'** (moved out of the experimental list upstream 2026-12-08; listed as live-changeable in the 2026-12-05 wording): an ITU-R **BT.2390**-based curve per color component or hue-preserving, or a custom spline (default) — all aim to be as linear as feasible and leave clipping to the display, since the reported HDR display nit peak may be wrong
 - **Experimental / WIP options** (off by default, applied on player restart unless noted; upstream 2026-12-05):
   - **'Color Managed SDR Output'** (macOS only): tags SDR output explicitly as sRGB so macOS adapts its colors to wide gamut displays
-  - **'HDR Ancillary Windows'**: optionally outputs the backglass, score view and topper windows in the same playfield HDR format when they are on an HDR-mode display, with their content placed at the display SDR white level
+  - **'HDR Ancillary Windows'**: optionally outputs the backglass, score view and topper windows in the same playfield HDR format when they are on an HDR-mode display, with their content placed at the display SDR white level (DMD and segment displays use the HDR headroom above it — upstream 2026-12-16)
 
 ## Script Properties
 
