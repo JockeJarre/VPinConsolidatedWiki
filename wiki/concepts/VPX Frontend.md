@@ -89,6 +89,8 @@ Layout is chosen from `Player.BGSet` and the display ([raw/VPX/repo/docs/Fronten
 | **Full Single Screen / mobile** (FSS or portrait display) | Backglass media above the projected playfield media, wheel at the bottom, touch-drag navigation |
 | **XR** (OpenXR builds) | A VR toggle at the center of the wheel screen; *Enter VR* (or the stereo selection action) restarts the frontend inside the headset as a head-locked quad layer, so the whole UI is available in VR. Playing a table from the XR frontend stays in VR — see [VPX VR Setup](VPX%20VR%20Setup.md) |
 
+Ancillary outputs configured as **embedded in the playfield** are not composited while browsing the frontend, since the frontend owns the playfield window. They remain configurable from the display settings — where a test card previews their area — and become active when playing a table; separate ancillary windows keep showing their media while browsing (upstream 2026-12-17) ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md)).
+
 ## Themes
 
 A theme is a folder holding a **`layout.yaml` description file** (with per-aspect-ratio variants such as `layout-21x9.yaml`, `layout-9x16.yaml`) plus the media and font files it references ([raw/VPX/repo/docs/Frontend.md](https://github.com/vpinball/vpinball/blob/master/docs/Frontend.md), reworked upstream 2026-12-03: the layouts became **YAML draw sequences**).

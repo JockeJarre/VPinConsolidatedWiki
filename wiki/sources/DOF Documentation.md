@@ -46,6 +46,7 @@ Current snapshot file count: 26 markdown files.
 - Supports 12+ output controller types from simple USB relays to Ethernet DMX
 - Effect chaining enables complex behaviors (delay → blink → fade)
 - Legacy INI config coexists with modern XML config
+- **Windows installers: NSIS transition (README reworked upstream 2026-12-16/17, commit `5f2d627`)**: starting with the December 2026 release DOF's installer is based on **NSIS** replacing WiX — installer programs ship as **.EXE** files instead of .MSI files, still fully automatic; the README also reworks the 32/64-bit guidance (both editions installable in the same folder sharing one config set since August 2024; tutorials advising separate folders/registry edits called out as out of date; `C:\DirectOutput` remains the canonical path) → filed in [DirectOutput Framework](../projects/DirectOutput%20Framework.md) §Installation ([raw/DOF/repo/README.md](https://github.com/DirectOutput/DirectOutput/blob/master/README.md)). The 2026-12-16/17 range (`8e8122c`…`059ef9d`, 2 commits) is otherwise build-level: the docs-generation workflow fix (#31) and a Pinscape Pico MX controller tweak
 - Operates as B2S Server plugin — all data flows through B2S
 - Separate PinballX plugin for frontend-driven effects
 

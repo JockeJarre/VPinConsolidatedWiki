@@ -45,6 +45,16 @@ DOF has three main areas:
 
 ## Installation
 
+### Windows installer packages (32/64-bit)
+
+DOF releases offer **two Windows installer programs — one 32-bit and one 64-bit** — and each version only serves applications of the same type, so most people install **both** (upstream README, reworked 2026-12-16) ([raw/DOF/repo/README.md](https://github.com/DirectOutput/DirectOutput/blob/master/README.md)):
+
+- Since the August 2024 release, both editions can be installed **in the same folder**, sharing a single set of configuration files; the README notes that tutorials advising separate folders, duplicated config files and hand-edited registry entries are **out of date**. Install both in the same folder (order doesn't matter), keep them on the **same release version**, and DOF acts like a single unified program. Separate config folders remain possible if preferred
+- The canonical install path is **`C:\DirectOutput`** (plain folder, not a system folder — restrictive security rules there can make DOF malfunction); the "forbidden path names" folklore (spaces, non-boot drives) is called out as most likely superstition, but reinstalling to `C:\DirectOutput` remains the first troubleshooting step for a weird install
+- **NSIS installer transition**: starting with the December 2026 release, DOF's installer is based on **NSIS (Nullsoft Scriptable Install System)**, replacing the WiX install builder; the installers ship as **.EXE files instead of .MSI files**. The setup procedure is still fully automatic and works as before
+
+### Legacy B2S plugin path
+
 1. [B2S Backglass Server](B2S%20Backglass%20Server.md) must be installed first (DOF is a B2S plugin)
 2. Create `/plugins/DirectOutput/` directory in the B2S installation
 3. Extract DOF package contents
