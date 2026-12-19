@@ -79,6 +79,7 @@ The README covers the features above; the upstream commit history contains behav
 
 | Commit | Date | Message / undocumented behavior |
 |--------|------|--------------------------------|
+| [`39cc333`](https://github.com/JockeJarre/VPinballX.starter/commit/39cc333) | 2026-12-18 | **"Bump version to 1.11"** — the starter itself moves to release version 1.11 |
 | [`834ec74`](https://github.com/JockeJarre/VPinballX.starter/commit/834ec74) | 2026-08-26 | **"Log the VPX call"** — the full VPX command line is written to the log, not just the chosen version as the README describes |
 | [`3811de4`](https://github.com/JockeJarre/VPinballX.starter/commit/3811de4) | 2026-07-20 | **"Strip quotes from values in the ini"** — ini values are quote-stripped at parse time |
 | [`5e1688f`](https://github.com/JockeJarre/VPinballX.starter/commit/5e1688f) | 2026-01-15 | **"Check if the file size goes down"** — guards against tables that are still being written/saved when launched |
