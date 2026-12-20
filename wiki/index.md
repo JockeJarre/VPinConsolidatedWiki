@@ -72,7 +72,7 @@ Catalog of all pages in this wiki.
 - [Pinscape Build Guide](sources/Pinscape%20Build%20Guide.md) — Summary of 133 AsciiDoc files covering cabinet construction and the Pinscape platform
 - [PinUp Popper Docs](sources/PinUp%20Popper%20Docs.md) — Summary of 80 mirrored PinUp Popper wiki HTML pages
 - [SSFImpactor Guide](sources/SSFImpactor%20Guide.md) — Summary of the 15-page SSFImpactor user guide PDF
-- [Unofficial Visual Pinball Wiki](sources/Unofficial%20Visual%20Pinball%20Wiki.md) — Summary of 51 community wiki files covering VPX, platforms, DOF, PuP, sound/SSF, the 10.8→10.9 transition (secondary source)
+- [Unofficial Visual Pinball Wiki](sources/Unofficial%20Visual%20Pinball%20Wiki.md) — Summary of 52 community wiki files covering VPX, platforms, DOF, PuP, sound/SSF, the 10.8→10.9 transition (secondary source)
 - [VPX Docs](sources/VPX%20Docs.md) — Summary of 40 Visual Pinball X documentation files
 - [VPinballX Starter](sources/VPinballX%20Starter.md) — Summary of the starter repo incl. 116-commit history as changelog source
 - [Vpxtool README](sources/Vpxtool%20README.md) — Summary of the vpxtool usage README (single-file collection)
