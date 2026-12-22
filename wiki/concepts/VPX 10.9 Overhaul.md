@@ -16,6 +16,7 @@ Visual Pinball X 10.9 is the BGFX-based overhaul of the engine: new renderer, re
 - 10.9 remains **fully backwards compatible** with 10.8 tables; input redefinition on upgrade is still required ([raw/VPX/repo/docs/Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md))
 - Official upgrade guide: [Upgrading Table 10.9.0.md](https://github.com/vpinball/vpinball/blob/master/docs/Upgrading%20Table%2010.9.0.md) (was `Upgrading Table 10.8.1.md`) ([raw/VPX/repo/docs/Build Differences.md](https://github.com/vpinball/vpinball/blob/master/docs/Build%20Differences.md))
 - Docs carry a "10.9.0 Beta" applicability footer ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+- **Windows 8 is the new minimum Windows version** (10.9.0 changelog, upstream 2026-12-21): Windows 10 is recommended, Windows 11 even better; compiling for Windows 7 remains supported in principle using Visual Studio 2022 (same changelog block: ancient-Windows/XP support for the DX9 build was removed, and the C++20 language set requires Visual Studio 2019 or newer to build) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
 
 ## Rendering (BGFX)
 

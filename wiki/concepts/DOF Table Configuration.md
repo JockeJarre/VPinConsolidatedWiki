@@ -92,11 +92,26 @@ Columns are numbered by [output controller](../concepts/DOF%20Output%20Controlle
 
 Settings per column include: trigger parameters (S48, W32, L59), colors, intensity, wait/delay, fade duration, blink, layer, and matrix area.
 
+## ROM-Number Config Entries (Community Guide)
+
+A community how-to (added upstream 2026-12-21) walks the second way tables communicate with DOF besides scripted events: **ROM-direct calls** — the ROM calls lamps (**L**), solenoids/drivers/coils (**S**), or switches (**W**) by their real-hardware numbers, which you look up in the real table's **Operations & Service manual** (internet search, the manufacturer's website, or e.g. [Kineticist](https://www.kineticist.com)) ([raw/ExternalWikis/dekay-vpinball-wiki/repo/DOF-Config-Basics.md](https://github.com/dekay/vpinball-wiki/wiki/DOF-Config-Basics)):
+
+- The **DOF Config website's configurations section** shows the created per-table profile (worked example: AC/DC Limited Edition) — the top of the profile lists the ROMs that use it, and the entries map to the toys listed on your device profile
+- **Lamp lines** carry blink/duration/fade modifiers — `L57 m550 Blink fu500 fd550` blinks lamp #57 (the start button): on for 550 ms with a 500 ms fade up and 550 ms fade down
+- **Solenoid/switch expressions** group triggers with shared timing variables — `S3/S7/S18/W10|W11|W12 @dt@/W34|W35 @t@/W50|W51|W52 @t@` fires on coils 3/7/18 and on the switch groups (drop targets, ramp standups, lower-playfield targets) at the power/duration given by the `@t@` / `@dt@` variables (defined in the DOF Config tool's *Variables* section under *Cabinet*, and part of the ini); `|` avoids repeating a variable on every switch
+- **Safety warning** from the guide: if the machine doesn't turn a solenoid off it can cause damage — consider adding a MAX value to solenoid calls (e.g. `S5 MAX60`)
+- **Two-action posts** (up/down post, drop-target latch, diverter, magnet): `S29 60/S29 60 Invert` pulses 60 ms on the rising edge (solenoid ON/engage) and again on the falling edge (OFF/release) — a distinct "clunk" per movement
+- The **`I` modifier** sets an intensity level (e.g. a shaker motor), and RGB lamps carry color definitions so they light in the correct color
+- The whole line lands in the ini's **ROM-name row** (e.g. `acd_170h,...`); DOF matches the ROM name the table uses, or a name defined in the script. A table missing from the config tool can be added directly to the ini, but the entry is **overwritten on the next update from the config tool**
+
+A detailed reference for making config entries is linked from the guide on the rendered [DOF documentation site](https://directoutput.github.io/DirectOutput/inifiles.html); the guide's screenshots are upstream-attached assets and are not mirrored.
+
 ## See Also
 
 - [DirectOutput Framework](../projects/DirectOutput%20Framework.md) — The framework processing these configs
 - [DOF Toys and Effects](../concepts/DOF%20Toys%20and%20Effects.md) — What the configs control
 - [DOF Output Controllers](../concepts/DOF%20Output%20Controllers.md) — Hardware columns in INI
+- [DOF Addressable LEDs](DOF%20Addressable%20LEDs.md) — The guide's scope excludes matrix effects and addressable LEDs
 - [VPX Scripting](../concepts/VPX%20Scripting.md) — Table scripts sending data to DOF
 - [B2S Plugins](../concepts/B2S%20Plugins.md) — How DOF receives data via B2S
 
