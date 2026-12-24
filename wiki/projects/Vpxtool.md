@@ -96,7 +96,7 @@ tables_scan_max_depth = 3
 
 ## Related Projects
 
-Used by: [vpx-editor](https://github.com/jsm174/vpx-editor), [vpin-studio](https://github.com/syd711/vpin-studio), [docker-vpxtool-resize](https://github.com/jsm174/docker-vpxtool-resize), [vpx-gui-tools](https://github.com/surtarso/vpx-gui-tools). Related readers/assembly tools: vpx-js (vpdb), ClrVpin, [freezy/dmd-extensions](../projects/DMD Extensions.md), vpx_lightmapper ([raw/vpxtool/README.md](https://github.com/francisdb/vpxtool/blob/main/README.md)).
+Used by: [vpx-editor](https://github.com/jsm174/vpx-editor), [vpin-studio](https://github.com/syd711/vpin-studio), [docker-vpxtool-resize](https://github.com/jsm174/docker-vpxtool-resize), [vpx-gui-tools](https://github.com/surtarso/vpx-gui-tools). Related readers/assembly tools: vpx-js (vpdb), ClrVpin, [freezy/dmd-extensions](../projects/DMD%20Extensions.md), vpx_lightmapper ([raw/vpxtool/README.md](https://github.com/francisdb/vpxtool/blob/main/README.md)).
 
 ## See Also
 

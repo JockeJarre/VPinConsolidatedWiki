@@ -29,12 +29,12 @@ VPX 10.8.1 still runs tables from the legacy global folders, and PUP media has t
 
 ## Status on VPX Standalone / Mobile
 
-Two claims coexist on the community wiki and must be dated:
+The community wiki carried two claims that must be dated:
 
-- ❗ PUP-Packs.md NOTE: "PuP Packs **do not work at all** on the iOS or Android builds of Visual Pinball at this time"; "partially implemented in the Standalone versions"
+- ❗ PUP-Packs.md NOTE (historical): "PuP Packs **do not work at all** on the iOS or Android builds of Visual Pinball at this time"; "partially implemented in the Standalone versions" — **this NOTE was removed from PUP-Packs.md upstream 2026-12-23** (commit `768d29d`, "Remove comment on Standalone not properly supporting PUP."); observation: the page no longer carries the blanket iOS/Android incompatibility statement, and no upstream doc states the retracted claim's opposite — treat the compatibility situation as un-documented at the page level, with the gap detail below remaining the sourced reference
 - ✅ Standalone-(Mobile)-using-VR-Table-with-Puppack.md: with **Rev. 4837+**, PuP Packs can render on **Backglass, ScoreView, or Topper displays** when running a **VR table** on Standalone (mobile)
 
-Reconciliation: the blanket "do not work" statement predates the Rev 4837+ display-rendering path; the scoped claim is the current one, and overlays/alpha/audio remain limited (see §Standalone Gaps in [PinUp Player](../projects/PinUp%20Player.md)).
+Reconciliation: the blanket "do not work" statement (now retracted upstream) predates the Rev 4837+ display-rendering path; the per-feature **Standalone gaps** documented on [PinUp Player](../projects/PinUp%20Player.md) §Standalone Gaps (from PUP-Reverse-Engineering.md, which remains upstream) are the current sourced detail — overlays/alpha/audio remain limited.
 
 ### VR-Table Display Injection
 

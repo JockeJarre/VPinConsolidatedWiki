@@ -29,6 +29,8 @@ Standard pinball buttons (Start, Left Flipper, Right Flipper, Coin In, etc.) are
 ### Generic Buttons
 Buttons **#1 to #32** have no pre-assigned meaning; they appear as **Button #1 … Button #32** of the OpenPinDev device and are mapped in the in-game menu, **Input Settings** > **Action mappings**. They are distinct from joystick buttons with the same number.
 
+- The **buy-in** button lands on the **'Extra Ball / Buy-In'** input action (10.9, upstream 2026-12-23): mapped cabinet buttons — the OPD buy-in button, gamepads — reach the tables' buy-in (`keyFront`) again, as in 10.8; see [VPX 10.9 Overhaul](VPX%2010.9%20Overhaul.md) ([raw/VPX/repo/docs/Changelog.txt](https://github.com/vpinball/vpinball/blob/master/docs/Changelog.txt))
+
 ### Axis Inputs
 Each OPD input is listed by name — **Plunger Position**, **Plunger Speed**, **Nudge X/Y Acceleration**, **Nudge X/Y Speed** (device "OpenPinDev") — and is selected in **Plunger Settings** (plunger sensor page) and **Nudge & Tilt Settings** (nudge sensor page); see [VPX Plunger Input](VPX%20Plunger%20Input.md) and [VPX Accelerometer Input](VPX%20Accelerometer%20Input.md). No need to specify which axis (unlike joystick X/Y/RX/RY selection).
 
